@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pabrik Prompt — Wewith</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ======================================
+   PABRIK PROMPT — REDESIGNED STYLES
+   Direction: Premium Editorial / Modern Magazine
+   ====================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Core Palette */
+  --ink: #0f0d0a;
+  --ink2: #2e2820;
+  --ink3: #6b5f52;
+  --parchment: #faf8f3;
+  --parchment2: #f3efe6;
+  --parchment3: #e9e3d8;
+  --white: #ffffff;
+
+  /* Gold System */
+  --gold: #c8922a;
+  --gold-bright: #e8a930;
+  --gold-pale: #f7e8c4;
+  --gold-bg: #fdf7ec;
+
+  /* Accents */
+  --green: #2d6e52;
+  --green-bg: #eef7f2;
+  --red: #b83a2a;
+  --red-bg: #fdf0ee;
+  --blue: #1a4a7e;
+  --blue-bg: #eef4fc;
+  --purple: #5c37a0;
+  --purple-bg: #f2edfc;
+
+  /* Borders */
+  --line: #ddd5c8;
+  --line2: #cac0b2;
+
+  /* Shadows */
+  --sh-sm: 0 1px 4px rgba(15,13,10,0.06), 0 1px 2px rgba(15,13,10,0.04);
+  --sh-md: 0 4px 16px rgba(15,13,10,0.08), 0 1px 4px rgba(15,13,10,0.04);
+  --sh-lg: 0 12px 40px rgba(15,13,10,0.10), 0 4px 12px rgba(15,13,10,0.05);
+
+  /* Type */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Syne', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+
+  /* Sizing */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  padding: 5.5rem 2rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,146,42,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 0% 100%, rgba(200,146,42,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 100% 100%, rgba(200,146,42,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2.25rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-kicker::before,
+.hero-kicker::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.hero-hook { display: none; }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5.8rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 0.95;
+  margin-bottom: 0.5rem;
+  position: relative;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-sub {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink3);
+  margin: 0.85rem auto 2.5rem;
+  max-width: 480px;
+  line-height: 1.85;
+  position: relative;
+  font-style: normal;
+}
+
+/* hero-power removed */
+
+.hero-divider {
+  display: none;
+}
+
+.hero-tagline { display: none; }
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 18px rgba(200,146,42,0.3);
+  position: relative;
+}
+
+.hero-cta:hover {
+  background: #b8801a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(200,146,42,0.38);
+}
+
+.hero-cta:active { transform: translateY(0); }
+
+.hero-cta-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+  margin-top: 12px;
+  position: relative;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,248,243,0.96);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  gap: 2px;
+}
+
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 14px 16px;
+  color: var(--ink3);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.18s, border-color 0.18s;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.nav-btn:hover { color: var(--ink2); }
+.nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── MAIN ── */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 7rem;
+}
+
+.sec { display: none; }
+.sec.active { display: block; }
+
+/* ── SEC HEADER ── */
+.sec-head { margin-bottom: 2.5rem; }
+
+.sec-eye {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sec-eye::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.sec-desc {
+  font-size: 14px;
+  color: var(--ink3);
+  max-width: 560px;
+  line-height: 1.85;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  margin-bottom: 12px;
+  box-shadow: var(--sh-sm);
+  transition: box-shadow 0.2s;
+}
+
+.card:hover { box-shadow: var(--sh-md); }
+
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.card-body {
+  font-size: 13px;
+  color: var(--ink3);
+  line-height: 1.85;
+}
+
+/* ── HIGHLIGHT BOXES ── */
+.hl {
+  background: var(--gold-bg);
+  border: 1px solid #e8d8a8;
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r-sm);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.8;
+  margin: 16px 0;
+}
+
+.hl strong { color: var(--gold); font-weight: 700; }
+
+.hl-blue {
+  background: var(--blue-bg);
+  border-color: #c0d4f0;
+  border-left-color: var(--blue);
+  color: var(--ink2);
+}
+
+.hl-blue strong { color: var(--blue); }
+
+.hl-green {
+  background: var(--green-bg);
+  border-color: #b8deca;
+  border-left-color: var(--green);
+  color: var(--ink2);
+}
+
+.hl-green strong { color: var(--green); }
+
+/* ── CODE BLOCK ── */
+.code {
+  background: var(--ink);
+  border-radius: var(--r-sm);
+  padding: 1.1rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 2;
+  color: #c8bfa8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 10px 0;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.cg { color: #a89060; }
+.cb { color: #7ec8e3; }
+.cgr { color: #7dd68a; }
+.cr { color: #f08080; }
+.cp { color: #c9a0dc; }
+.cd { color: #5a5040; }
+
+/* ── DIVIDERS ── */
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 2rem 0;
+}
+
+.sub-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin: 2rem 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sub-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ── TABLE ── */
+.tbl {
+  overflow-x: auto;
+  margin: 12px 0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-sm);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+th {
+  background: var(--parchment2);
+  color: var(--ink3);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-sans);
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink2);
+  vertical-align: top;
+  font-size: 12.5px;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--parchment); }
+
+/* ── DO / DONT ── */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+@media(max-width:500px){ .do-dont { grid-template-columns: 1fr; } }
+
+.do-box {
+  background: var(--green-bg);
+  border: 1px solid #b4d8c4;
+  border-radius: var(--r-sm);
+  padding: 16px;
+}
+
+.dont-box {
+  background: var(--red-bg);
+  border: 1px solid #f0bcb4;
+  border-radius: var(--r-sm);
+  padding: 16px;
+}
+
+.do-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 10px;
+  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+}
+
+.dont-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--red);
+  margin-bottom: 10px;
+  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+}
+
+.do-txt { font-size: 13px; color: #1a5c3a; line-height: 1.8; }
+.dont-txt { font-size: 13px; color: #8c2315; line-height: 1.8; }
+
+/* ── LAYER ACCORDION ── */
+.layer {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  margin-bottom: 8px;
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.layer:hover { box-shadow: var(--sh-md); }
+.layer.open { border-color: var(--gold); box-shadow: var(--sh-md); }
+
+.layer-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.layer-num {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--parchment2);
+  color: var(--ink3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  transition: all 0.2s;
+}
+
+.layer.open .layer-num {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px rgba(200,146,42,0.3);
+}
+
+.layer-info { flex: 1; }
+.layer-name { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.01em; }
+.layer-hint { font-size: 11.5px; color: var(--ink3); margin-top: 2px; }
+
+.lbadge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+}
+
+.lb-gold { background: #fef0c0; color: #8a6618; }
+.lb-red { background: #fee2e2; color: #991b1b; }
+.lb-blue { background: #dbeafe; color: #1e40af; }
+.lb-green { background: #dcfce7; color: #166534; }
+.lb-purple { background: #ede9fe; color: #5b21b6; }
+
+.layer-arr {
+  color: var(--ink3);
+  font-size: 9px;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.layer.open .layer-arr {
+  transform: rotate(90deg);
+  color: var(--gold);
+}
+
+.layer-body {
+  display: none;
+  padding: 0 1.25rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.layer.open .layer-body { display: block; }
+.layer-body-in { padding-top: 1.1rem; }
+
+/* ── PABRIK / MESIN ── */
+.pabrik {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--sh-lg);
+  margin-bottom: 2rem;
+}
+
+.pabrik-header {
+  background: linear-gradient(135deg, var(--gold-bg) 0%, #fdf3e0 100%);
+  border-bottom: 1px solid #e8d8a8;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pabrik-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
+}
+
+.pabrik-icon {
+  font-size: 2rem;
+  position: relative;
+  filter: drop-shadow(0 2px 6px rgba(200,146,42,0.3));
+}
+
+.pabrik-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  position: relative;
+  letter-spacing: 0.01em;
+}
+
+.pabrik-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink3);
+  margin-top: 3px;
+  position: relative;
+  letter-spacing: 0.08em;
+}
+
+.pabrik-body { padding: 2rem 2rem 1.75rem; }
+
+.pabrik-step { margin-bottom: 1.75rem; }
+
+.step-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-num-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pabrik-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media(max-width:580px){ .pabrik-grid { grid-template-columns: 1fr; } }
+
+.pabrik-field { display: flex; flex-direction: column; gap: 5px; }
+.pabrik-field.full { grid-column: 1 / -1; }
+
+.field-lbl {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--ink3);
+  margin-top: 0;
+  font-style: italic;
+}
+
+.pabrik-select,
+.pabrik-input,
+.pabrik-textarea {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--parchment);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px 13px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.pabrik-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b5f52' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.pabrik-select:focus,
+.pabrik-input:focus,
+.pabrik-textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(200,146,42,0.1);
+}
+
+.pabrik-textarea { resize: vertical; min-height: 70px; }
+
+.generate-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  border: none;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.generate-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.generate-btn:hover {
+  background: #b8801a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(200,146,42,0.35);
+}
+
+.generate-btn:active { transform: translateY(0); box-shadow: none; }
+
+/* Output */
+.output-wrap { margin-top: 1.75rem; display: none; }
+.output-wrap.visible { display: block; }
+
+.output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.output-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.copy-btn {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 7px 18px;
+  border: 1.5px solid var(--gold);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.copy-btn:hover { background: var(--gold); color: var(--white); }
+.copy-btn.ok { background: var(--green); border-color: var(--green); color: var(--white); }
+
+.output-box {
+  background: var(--ink);
+  border-radius: var(--r-sm);
+  padding: 1.4rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 2;
+  color: #c8bfa8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 120px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+.output-note {
+  font-size: 11px;
+  color: var(--ink3);
+  margin-top: 10px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ── PLATFORM ── */
+.plat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:580px){ .plat-grid { grid-template-columns: 1fr; } }
+
+.plat-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.4rem;
+  box-shadow: var(--sh-sm);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.plat-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+
+.plat-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+
+.pbadge {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 99px;
+  margin-left: 6px;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pb-free { background: #dcfce7; color: #166534; }
+.pb-paid { background: #fee2e2; color: #991b1b; }
+.pb-main { background: var(--gold-pale); color: #7a5010; }
+.pb-lim { background: #fef9c3; color: #854d0e; }
+
+/* ── WORKFLOW ── */
+.wf {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 1.25rem;
+}
+
+.wf-n {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  box-shadow: 0 2px 8px rgba(200,146,42,0.25);
+}
+
+.wf-b { flex: 1; }
+.wf-t { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.wf-d { font-size: 13px; color: var(--ink3); line-height: 1.75; }
+
+.wf-line {
+  width: 1px;
+  height: 18px;
+  background: var(--line2);
+  margin: 4px 0 4px 17px;
+}
+
+/* ── WHY SECTION ── */
+.why-big {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r-xl);
+  padding: 3rem 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--sh-md);
+}
+
+.why-big::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,146,42,0.07) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.why-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 1.1rem;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+.why-quote em { color: var(--gold); font-style: italic; }
+
+.why-sub {
+  font-size: 14px;
+  color: var(--ink3);
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 1.9;
+  position: relative;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 2rem 0;
+}
+
+@media(max-width:580px){ .why-grid { grid-template-columns: 1fr; } }
+
+.why-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  box-shadow: var(--sh-sm);
+  text-align: center;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.why-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+
+.why-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.why-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.why-desc { font-size: 12.5px; color: var(--ink3); line-height: 1.75; }
+
+/* ── TREN ── */
+.tren-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media(max-width:560px){ .tren-grid { grid-template-columns: 1fr; } }
+
+.tren-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.3rem;
+  box-shadow: var(--sh-sm);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.tren-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+
+.tren-icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+.tren-name { font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 6px; letter-spacing: 0.01em; }
+.tren-desc { font-size: 12.5px; color: var(--ink3); line-height: 1.7; }
+.tren-kw {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold);
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  line-height: 1.6;
+}
+
+/* ── KAMUS ── */
+.kamus-search {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.kamus-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink3);
+  font-size: 14px;
+}
+
+.kamus-inp {
+  width: 100%;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 12px 14px 12px 44px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--sh-sm);
+}
+
+.kamus-inp:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,146,42,0.1);
+}
+
+.kamus-inp::placeholder { color: var(--ink3); }
+.kamus-sec { margin-bottom: 2rem; }
+.kamus-sec.hidden { display: none; }
+
+/* ── LATIHAN ── */
+.lvl {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.6rem;
+  margin-bottom: 12px;
+  box-shadow: var(--sh-sm);
+}
+
+.lvl-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.lvl-n {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(200,146,42,0.25);
+}
+
+.lvl-t { font-size: 14px; font-weight: 700; color: var(--ink); }
+.lvl-s { font-size: 11.5px; color: var(--ink3); margin-top: 2px; }
+
+/* ── ROADMAP ── */
+.road-phase {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r-md);
+  padding: 1.6rem;
+  margin-bottom: 12px;
+  box-shadow: var(--sh-sm);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.road-phase:hover { box-shadow: var(--sh-md); transform: translateX(2px); }
+
+.road-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.road-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+/* ── MISC ── */
+.note {
+  font-size: 11.5px;
+  color: var(--ink3);
+  font-style: italic;
+  margin-top: 8px;
+  line-height: 1.65;
+}
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+.pill {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--parchment2);
+  color: var(--ink2);
+  border: 1px solid var(--line);
+  letter-spacing: 0.03em;
+}
+
+.pill.gold {
+  background: var(--gold-pale);
+  color: #7a5010;
+  border-color: #e8d48a;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero { padding: 3.5rem 1.5rem 3rem; }
+  .main { padding: 2rem 1rem 5rem; }
+  .pabrik-body { padding: 1.25rem; }
+  .pabrik-header { padding: 1.25rem; }
+}
+
+
+/* ══════════════════════════════════════
+   QUICK START SECTION
+══════════════════════════════════════ */
+.qs-wrap {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  padding: 3rem 1.5rem 3.5rem;
+}
+
+.qs-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.qs-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.qs-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.qs-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.qs-desc {
+  font-size: 13px;
+  color: var(--ink3);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.qs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 700px) { .qs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 400px) { .qs-grid { grid-template-columns: 1fr 1fr; } }
+
+.qs-card {
+  background: var(--parchment);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.1rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qs-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.qs-card:hover {
+  border-color: var(--gold);
+  background: var(--gold-bg);
+  transform: translateY(-3px);
+  box-shadow: var(--sh-md);
+}
+
+.qs-card:hover .qs-card-arrow { opacity: 1; transform: translateX(0); }
+
+.qs-card-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+  display: block;
+}
+
+.qs-card-name {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.qs-card-vibe {
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.qs-card-arrow {
+  font-size: 10px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.2s;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: auto;
+}
+
+.qs-active-label {
+  display: none;
+  margin-top: 1.5rem;
+  padding: 12px 18px;
+  background: var(--green-bg);
+  border: 1px solid #b4d8c4;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 600;
+  align-items: center;
+  gap: 8px;
+}
+
+.qs-active-label.show { display: flex; }
+.qs-active-label span { font-weight: 400; color: var(--ink3); }
+
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem 3rem;
+  border-top: 1px solid var(--line);
+  background: var(--parchment2);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.footer-brand em { color: var(--gold); }
+
+.footer-tagline {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.footer-links a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: #b8801a; }
+
+.footer-dot { color: var(--line2); }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">Prompt Mastery System</div>
+  <h1>Kuasai <em>prompt</em>,<br>kuasai hasilnya.</h1>
+  <p class="hero-sub">Sistem lengkap belajar AI image & video — dari nol sampai bisa bikin gambar yang bikin orang berhenti scroll.</p>
+
+  <button class="hero-cta" onclick="document.getElementById('quick-start').scrollIntoView({behavior:'smooth', block:'start'})">
+    ⚙️ &nbsp;Buka Prompt Builder
+  </button>
+  <p class="hero-cta-note">Isi form → prompt langsung jadi. Gratis selamanya.</p>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <button class="nav-btn active" onclick="sw('kenapa',this)">Kenapa?</button>
+    <button class="nav-btn" onclick="sw('mesin',this)">⚙ Prompt Builder</button>
+    <button class="nav-btn" onclick="sw('acuan',this)">19 Lapisan</button>
+    <button class="nav-btn" onclick="sw('kamus',this)">Kamus</button>
+    <button class="nav-btn" onclick="sw('tren',this)">Tren Viral</button>
+    <button class="nav-btn" onclick="sw('taktik',this)">Taktik</button>
+    <button class="nav-btn" onclick="sw('platform',this)">Platform</button>
+    <button class="nav-btn" onclick="sw('workflow',this)">Workflow</button>
+    <button class="nav-btn" onclick="sw('latihan',this)">Latihan</button>
+    <button class="nav-btn" onclick="sw('roadmap',this)">Roadmap</button>
+  </nav>
+</div>
+
+<!-- QUICK START -->
+<section class="qs-wrap" id="quick-start">
+  <div class="qs-inner">
+    <div class="qs-eyebrow">Quick Start</div>
+    <h2 class="qs-title">Mau bikin apa hari ini?</h2>
+    <p class="qs-desc">Pilih satu — builder otomatis terisi. Tinggal ganti nama & generate.</p>
+
+    <div class="qs-grid">
+
+      <div class="qs-card" onclick="loadPreset('cinematic')">
+        <span class="qs-card-emoji">🎬</span>
+        <div class="qs-card-name">Poster Cinematic</div>
+        <div class="qs-card-vibe">Heroik, low angle, golden hour</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('motor')">
+        <span class="qs-card-emoji">🏍️</span>
+        <div class="qs-card-name">Flyer Motor Brutal</div>
+        <div class="qs-card-vibe">Grunge, malam, asap ban</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('dakwah')">
+        <span class="qs-card-emoji">🕌</span>
+        <div class="qs-card-name">Konten Dakwah</div>
+        <div class="qs-card-vibe">Dark aesthetic, elegan, kuat</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('actionfigure')">
+        <span class="qs-card-emoji">🧸</span>
+        <div class="qs-card-name">Action Figure Diri</div>
+        <div class="qs-card-vibe">3D, dalam kotak, detail mainan</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('podcast')">
+        <span class="qs-card-emoji">🎧</span>
+        <div class="qs-card-name">Cover Podcast</div>
+        <div class="qs-card-vibe">Clean studio, personal brand</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('film')">
+        <span class="qs-card-emoji">🎞️</span>
+        <div class="qs-card-name">Foto ala Film</div>
+        <div class="qs-card-vibe">Analog grain, vintage, sinematik</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('thumbnail')">
+        <span class="qs-card-emoji">📱</span>
+        <div class="qs-card-name">Thumbnail Drama</div>
+        <div class="qs-card-vibe">Ekspresi intens, kontras tinggi</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('oldmoney')">
+        <span class="qs-card-emoji">👔</span>
+        <div class="qs-card-name">Portrait Old Money</div>
+        <div class="qs-card-vibe">Editorial, tenang, kelas atas</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('hariraya')">
+        <span class="qs-card-emoji">🌙</span>
+        <div class="qs-card-name">Konten Hari Raya</div>
+        <div class="qs-card-vibe">Festive premium, masjid fajar</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+      <div class="qs-card" onclick="loadPreset('branding')">
+        <span class="qs-card-emoji">✨</span>
+        <div class="qs-card-name">Personal Branding</div>
+        <div class="qs-card-vibe">Profesional, percaya diri, bersih</div>
+        <div class="qs-card-arrow">→ Isi builder</div>
+      </div>
+
+    </div>
+
+    <div class="qs-active-label" id="qs-feedback">
+      ✓ &nbsp;<strong id="qs-preset-name">Poster Cinematic</strong>&nbsp;<span>sudah terisi di builder. Scroll ke bawah untuk lanjut →</span>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+<!-- ===== KENAPA ===== -->
+<div class="sec active" id="sec-kenapa">
+  <div class="sec-head">
+    <div class="sec-eye">Mulai dari sini</div>
+    <div class="sec-title">Kenapa Prompt AI<br>Penting untuk Kamu?</div>
+  </div>
+
+  <div class="why-big">
+    <div class="why-quote">Gambar yang tidak nyata<br>tapi terasa <em>sangat nyata.</em></div>
+    <p class="why-sub">Itulah momen yang membuat jutaan orang tercengang setiap hari. Tapi hampir semua dari mereka berhenti di sana — takjub, tapi tidak tahu harus mulai dari mana.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">👁️</div>
+      <div class="why-title">Tercengang</div>
+      <div class="why-desc">Kamu melihat gambar AI yang luar biasa dan berfikir — "bagaimana kalau saya bisa buat ini?"</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔑</div>
+      <div class="why-title">Kunci Rahasianya</div>
+      <div class="why-desc">Gambar itu bukan keajaiban. Ada instruksi teks di baliknya. Instruksi itu disebut <strong>prompt.</strong></div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏭</div>
+      <div class="why-title">Pabrik Sendiri</div>
+      <div class="why-desc">Siapa yang fasih menulis prompt — dia yang paling powerful di era kreatif ini.</div>
+    </div>
+  </div>
+
+  <div class="sub-label">Apa itu Prompt?</div>
+  <div class="card">
+    <div class="card-title">Prompt = Mendeskripsikan gambar yang ada di kepala kamu</div>
+    <div class="card-body">Bayangkan kamu memesan baju ke penjahit. Kalau kamu bilang <em>"buat baju yang bagus"</em> — hasilnya bisa apa saja. Tapi kalau kamu bilang <em>"baju koko krem, bahan linen, kerah shanghai, kancing tersembunyi, lengan panjang"</em> — penjahit langsung tahu persis yang kamu mau.<br><br>AI image generator itu seperti penjahit yang sangat canggih. Dia hanya bisa mengerjakan apa yang kamu deskripsikan. <strong>Semakin jelas deskripsi → semakin akurat hasilnya.</strong></div>
+  </div>
+
+  <div class="sub-label">4 Mode AI Kreatif</div>
+  <div class="tbl"><table>
+    <tr><th>Mode</th><th>Cara Kerja</th><th>Tool</th></tr>
+    <tr><td><strong>Text to Image</strong></td><td>Tulis prompt → AI hasilkan gambar</td><td>Gemini, Midjourney, Leonardo</td></tr>
+    <tr><td><strong>Image to Image</strong></td><td>Upload foto → AI ubah sesuai prompt</td><td>Gemini, Leonardo, Higgsfield</td></tr>
+    <tr><td><strong>Image to Video</strong></td><td>Gambar jadi → AI animasikan jadi video</td><td>Google Flow, Seedance, Kling</td></tr>
+    <tr><td><strong>Text to Video</strong></td><td>Tulis prompt → AI langsung hasilkan video</td><td>Seedance, Kling, Runway</td></tr>
+  </table></div>
+
+  <div class="sub-label">Dua Bagian Setiap Prompt</div>
+  <div class="do-dont">
+    <div class="do-box">
+      <div class="do-lbl">✦ POSITIVE PROMPT</div>
+      <div class="do-txt">Semua yang KAMU MAU ada di gambar.<br><br>Subjek, outfit, aksi, kamera, latar, mood, cahaya, efek, teks, kualitas.<br><br>Ditulis dari atas ke bawah — urutan menentukan bobot.</div>
+    </div>
+    <div class="dont-box">
+      <div class="dont-lbl">✦ NEGATIVE PROMPT</div>
+      <div class="dont-txt">Semua yang TIDAK BOLEH ada.<br><br>cartoon, anime, bad anatomy, watermark, distorted face, dll.<br><br>Selalu di paling AKHIR.<br>Gemini: "Avoid: ..."<br>Midjourney: "--no ..."</div>
+    </div>
+  </div>
+
+  <div class="hl hl-green" style="margin-top:1.5rem">
+    <strong>Cara pakai panduan ini:</strong> Mulai dari tab <strong>⚙ Prompt Builder</strong> — langsung coba buat prompt pertamamu. Kalau ada yang tidak mengerti, buka tab <strong>19 Lapisan</strong> atau <strong>Kamus</strong> sebagai acuan. Belajar sambil praktek, bukan sebaliknya.
+  </div>
+</div>
+
+<!-- ===== MESIN / PROMPT BUILDER ===== -->
+<div class="sec" id="sec-mesin">
+  <div class="sec-head">
+    <div class="sec-eye">Inti Utama</div>
+    <div class="sec-title">Prompt Builder</div>
+    <div class="sec-desc">Isi kolom-kolom di bawah → klik Generate → dapat prompt siap pakai. Tidak perlu hafal apapun dulu.</div>
+  </div>
+
+  <div class="pabrik">
+    <div class="pabrik-header">
+      <div class="pabrik-icon">⚙️</div>
+      <div>
+        <div class="pabrik-title">Pabrik Prompt</div>
+        <div class="pabrik-sub">Isi → Generate → Copy → Paste ke Gemini atau platform lainnya</div>
+      </div>
+    </div>
+    <div class="pabrik-body">
+
+      <!-- STEP 1 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">1</div> Tujuan & Jenis Output</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field">
+            <label class="field-lbl">Jenis Gambar</label>
+            <select class="pabrik-select" id="f-jenis">
+              <option value="">— Pilih —</option>
+              <option value="Portrait personal brand">Portrait / Personal Brand</option>
+              <option value="Konten Hari Raya festive">Konten Hari Raya</option>
+              <option value="Superhero epik blockbuster">Superhero / Epik</option>
+              <option value="Aksi ekstrem dokumenter">Aksi Ekstrem / Sport</option>
+              <option value="Crossover karakter film">Crossover Film / Anime</option>
+              <option value="Screen burst keluar dari layar smartphone">Screen Burst Effect</option>
+              <option value="Comic book portal keluar dari halaman komik">Comic Book Portal</option>
+              <option value="Action figure mainan 3D dalam kotak">Action Figure / Toy</option>
+              <option value="Era swap ditempatkan di era berbeda">Era Swap / Time Travel</option>
+              <option value="Poster event komunitas">Flyer / Poster Event</option>
+              <option value="Giant raksasa berjalan di kota">Giant / Raksasa</option>
+            </select>
+          </div>
+          <div class="pabrik-field">
+            <label class="field-lbl">Platform Tujuan</label>
+            <select class="pabrik-select" id="f-platform">
+              <option value="vertical 9:16 format">Gemini — 9:16 Vertikal</option>
+              <option value="vertical 9:16 format">Google Flow / Video</option>
+              <option value="--ar 9:16 --v 7 --style raw --q 2">Midjourney — 9:16</option>
+              <option value="--ar 1:1 --v 7 --style raw">Midjourney — 1:1 Kotak</option>
+              <option value="--ar 16:9 --v 7 --style raw">Midjourney — 16:9 Landscape</option>
+              <option value="--ar 2:3 --v 7 --style raw">Midjourney — 2:3 Poster</option>
+              <option value="vertical 9:16 format">Leonardo AI</option>
+              <option value="vertical 9:16 format">Higgsfield</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">2</div> Gaya Visual & Suasana</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field">
+            <label class="field-lbl">Gaya Visual</label>
+            <select class="pabrik-select" id="f-gaya">
+              <option value="hyper-realistic cinematic">Hyper-realistic Cinematic</option>
+              <option value="ultra-realistic cinematic blockbuster">Blockbuster Film</option>
+              <option value="3D cinematic Pixar-style render">3D Cinematic / Pixar</option>
+              <option value="RAW documentary-style photography">RAW Dokumenter</option>
+              <option value="commercial advertising photography">Iklan Komersial</option>
+              <option value="editorial fashion photography">Fashion Editorial</option>
+              <option value="dark moody noir cinematic">Dark Moody Noir</option>
+              <option value="vintage analog film photography">Vintage Analog</option>
+              <option value="lo-fi realism, intentional imperfection, film grain">Lo-Fi Realism</option>
+              <option value="grungy weathered urban decay distressed">Grunge / Urban Decay</option>
+              <option value="cyberpunk neon noir">Cyberpunk Neon</option>
+              <option value="Y2K aesthetic chrome holographic">Y2K Aesthetic</option>
+            </select>
+          </div>
+          <div class="pabrik-field">
+            <label class="field-lbl">Mood / Suasana</label>
+            <select class="pabrik-select" id="f-mood">
+              <option value="epic triumphant heroic energy">Heroik / Epik</option>
+              <option value="festive joyful celebratory warm">Festive / Hari Raya</option>
+              <option value="calm confident professional">Tenang / Profesional</option>
+              <option value="dark mysterious brooding">Gelap / Misterius</option>
+              <option value="raw adrenaline full of energy">Penuh Adrenalin</option>
+              <option value="melancholic reflective poetic">Melankolis / Puitis</option>
+              <option value="90s nostalgia retro warm">Nostalgia 90an</option>
+              <option value="cinematic adventure masculine energy">Petualangan</option>
+              <option value="playful fun candid natural">Santai / Candid</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">3</div> Subjek & Identitas</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field full">
+            <label class="field-lbl">Gunakan foto referensi wajah?</label>
+            <select class="pabrik-select" id="f-wajah">
+              <option value="yes">Ya — saya akan upload foto ke Gemini</option>
+              <option value="no">Tidak — deskripsikan saja</option>
+            </select>
+          </div>
+          <div class="pabrik-field full">
+            <label class="field-lbl">Deskripsi Subjek</label>
+            <div class="field-hint">Ciri fisik utama — rambut, postur, etnis, dll</div>
+            <input class="pabrik-input" id="f-subjek" placeholder="Contoh: pria Asia berambut panjang hitam keabuan, berjanggut">
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">4</div> Ekspresi, Outfit & Aksi</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field">
+            <label class="field-lbl">Ekspresi Wajah</label>
+            <select class="pabrik-select" id="f-ekspresi">
+              <option value="gentle warm smile, calm and confident">Senyum hangat, percaya diri</option>
+              <option value="candid natural laughter, eyes crinkling">Tertawa candid natural</option>
+              <option value="serious focused, determined look">Serius & fokus</option>
+              <option value="calm and unbothered, relaxed neutral">Santai, tidak peduli</option>
+              <option value="fierce battle-ready, intense gaze">Garang, siap tempur</option>
+              <option value="joyful playful amazement">Gembira & takjub</option>
+              <option value="contemplative melancholic, distant gaze">Merenung, jauh</option>
+            </select>
+          </div>
+          <div class="pabrik-field">
+            <label class="field-lbl">Outfit / Pakaian</label>
+            <div class="field-hint">Sebutkan merek, warna, bahan jika ada</div>
+            <input class="pabrik-input" id="f-outfit" placeholder="Contoh: kaos hitam Guns N Roses, jeans hitam, Converse putih">
+          </div>
+          <div class="pabrik-field full">
+            <label class="field-lbl">Aksi / Pose</label>
+            <input class="pabrik-input" id="f-aksi" placeholder="Contoh: berdiri heroik di atas menara, tangan memberi salam">
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">5</div> Kamera & Latar</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field">
+            <label class="field-lbl">Lensa & Sudut Kamera</label>
+            <select class="pabrik-select" id="f-kamera">
+              <option value="extreme low angle worm's eye view, wide angle 16mm">Low angle ekstrem (heroik/raksasa)</option>
+              <option value="low angle shot, 35mm lens">Low angle (kuat/berkuasa)</option>
+              <option value="eye level, 85mm portrait lens, f/1.8">Eye level 85mm (portrait)</option>
+              <option value="eye level, 50mm lens, f/2.8">Eye level 50mm (natural)</option>
+              <option value="fisheye lens 8-10mm, extreme distortion">Fisheye (GoPro/crossover)</option>
+              <option value="top-down bird's eye view, overhead">Top-down (artistik)</option>
+              <option value="Dutch angle canted framing, 35mm">Dutch angle (dramatis)</option>
+              <option value="forced perspective, wide angle">Forced perspective (ilusi skala)</option>
+            </select>
+          </div>
+          <div class="pabrik-field">
+            <label class="field-lbl">Latar / Setting</label>
+            <select class="pabrik-select" id="f-latar">
+              <option value="clean white infinite studio background, soft drop shadow">Studio putih bersih</option>
+              <option value="dark dramatic studio, deep black background">Studio gelap dramatis</option>
+              <option value="busy city street surrounded by skyscrapers, golden hour">Jalan kota golden hour</option>
+              <option value="wet asphalt night street, neon reflections">Jalanan malam hujan neon</option>
+              <option value="modern mosque rooftop at dawn, city view below">Atas masjid fajar</option>
+              <option value="rocky hill overlooking turquoise ocean at sunset">Tebing pantai sunset</option>
+              <option value="dim underground sewer room, cracked concrete, single light">Sewer / ruangan remang</option>
+              <option value="vast open sky above clouds, skydiving altitude">Langit terbuka (skydiving)</option>
+              <option value="Indonesian residential neighborhood, quiet afternoon">Lingkungan Indonesia</option>
+              <option value="elegant modern art gallery, white walls, track lighting">Galeri seni modern</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">6</div> Pencahayaan & Warna</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field">
+            <label class="field-lbl">Pencahayaan</label>
+            <select class="pabrik-select" id="f-cahaya">
+              <option value="golden hour warm backlight, golden rim light on edges">Golden hour + rim light</option>
+              <option value="volumetric god rays piercing through, cinematic backlight">Volumetric god rays</option>
+              <option value="high-key professional studio lighting, soft even shadows">High-key studio</option>
+              <option value="low-key chiaroscuro, deep shadows, single strong light">Low-key chiaroscuro</option>
+              <option value="Rembrandt lighting, triangle highlight on cheek">Rembrandt lighting</option>
+              <option value="split lighting, half face bright half dark">Split lighting</option>
+              <option value="blue hour cool twilight, city lights below">Blue hour malam</option>
+              <option value="soft natural diffused light, candid feel">Cahaya natural lembut</option>
+              <option value="neon rim light, electric blue and magenta tones">Neon rim light</option>
+              <option value="dim single practical light source, atmospheric fog">Single dim light (sewer)</option>
+            </select>
+          </div>
+          <div class="pabrik-field">
+            <label class="field-lbl">Color Grading</label>
+            <select class="pabrik-select" id="f-color">
+              <option value="cinematic teal-orange color grade, warm highlights cool shadows">Teal-orange cinematic</option>
+              <option value="warm gold deep rich shadows, premium tone">Warm gold premium</option>
+              <option value="desaturated high contrast gritty, cool tone">Desaturated gritty</option>
+              <option value="cinematic sunset tone, warm highlights deep blue ocean">Sunset tone</option>
+              <option value="Y2K chrome silver holographic palette">Y2K chrome</option>
+              <option value="cyberpunk electric blue magenta on dark">Cyberpunk neon</option>
+              <option value="vintage analog warm faded slightly yellow cast">Vintage analog</option>
+              <option value="clean natural color, no heavy grading">Natural / bersih</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="pabrik-step">
+        <div class="step-label"><div class="step-num-badge">7</div> Detail Tambahan (Opsional)</div>
+        <div class="pabrik-grid">
+          <div class="pabrik-field full">
+            <label class="field-lbl">Objek / Prop / Elemen Khusus</label>
+            <div class="field-hint">Contoh: toples nastar raksasa 3x ukuran manusia, karakter John Wick, layar smartphone yang robek, dll</div>
+            <input class="pabrik-input" id="f-prop" placeholder="Kosongkan jika tidak ada">
+          </div>
+          <div class="pabrik-field full">
+            <label class="field-lbl">Teks / Tipografi di Gambar</label>
+            <div class="field-hint">Teks yang mau muncul di dalam gambar (jika ada)</div>
+            <input class="pabrik-input" id="f-teks" placeholder="Contoh: Selamat Hari Raya Idul Fitri — Wewith">
+          </div>
+        </div>
+      </div>
+
+      <button class="generate-btn" onclick="generatePrompt()">
+        ⚙ Generate Prompt
+      </button>
+
+      <div class="output-wrap" id="output-wrap">
+        <div class="output-header">
+          <div class="output-title">Prompt Siap Pakai</div>
+          <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">Salin Prompt</button>
+        </div>
+        <div class="output-box" id="output-box"></div>
+        <p class="output-note">💡 Copy prompt di atas → buka Gemini atau platform pilihanmu → upload foto referensi (jika ada) → paste prompt → generate.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hl">
+    <strong>Cara terbaik pakai Prompt Builder ini:</strong> Isi semua kolom → generate → lihat hasilnya di Gemini → kalau ada yang kurang tepat, buka tab <strong>19 Lapisan</strong> untuk mengerti bagian mana yang perlu diperbaiki → edit prompt sesuai kebutuhan.
+  </div>
+</div>
+
+<!-- ===== 19 LAPISAN ===== -->
+<div class="sec" id="sec-acuan">
+  <div class="sec-head">
+    <div class="sec-eye">Acuan & Standar</div>
+    <div class="sec-title">19 Lapisan Prompt</div>
+    <div class="sec-desc">Urutan ini mengikuti logika cara otak membayangkan gambar. Klik setiap lapisan untuk detail, contoh kalimat, dan cara penggunaannya.</div>
+  </div>
+
+  <div class="hl"><strong>Cara baca:</strong> Lap. 1–5 = SIAPA & APA · Lap. 6–9 = BAGAIMANA dilihat · Lap. 10–12 = DI MANA & RASANYA · Lap. 13–15 = CAHAYA & WARNA · Lap. 16–18 = EFEK & TEKS · Lap. 19 = LARANGAN</div>
+
+  <div class="layer" id="l1">
+    <div class="layer-head" onclick="tog('l1')">
+      <div class="layer-num">01</div>
+      <div class="layer-info"><div class="layer-name">Kunci Identitas Wajah</div><div class="layer-hint">Lock wajah dari foto referensi — SELALU baris pertama</div></div>
+      <span class="lbadge lb-red">WAJIB PERTAMA</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <p class="card-body" style="margin-bottom:10px">Kalau pakai foto referensi, ini HARUS di baris paling pertama. AI membaca dari atas — kalau wajah tidak dikunci di awal, hasilnya bisa wajah generik yang tidak mirip kamu sama sekali.</p>
+      <div class="code"><span class="cg">// Versi standar:</span>
+Use the uploaded photo as the primary face reference.
+Maintain 100% identical facial features, bone structure, skin tone.
+DO NOT alter the face under any circumstances.
+
+<span class="cg">// Versi kuat:</span>
+FACE IDENTITY — 100% PRESERVED:
+- identical facial structure & jawline
+- identical eye shape, nose, lips
+- identical skin tone & beard
+DO NOT smooth, beautify, or alter ANY facial feature.</div>
+      <div class="hl" style="margin-top:10px"><strong>Contoh penggunaan di prompt nyata:</strong><br>"Use uploaded photo as exact face reference (100% identical). A Muslim man with long salt-and-pepper hair, beard, Asian features..."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l2">
+    <div class="layer-head" onclick="tog('l2')">
+      <div class="layer-num">02</div>
+      <div class="layer-info"><div class="layer-name">Gaya Visual Utama</div><div class="layer-hint">Satu kalimat yang menentukan "rasa" keseluruhan gambar</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="tbl"><table>
+        <tr><th>Gaya</th><th>Kata Kunci</th><th>Contoh Penggunaan</th></tr>
+        <tr><td>Foto nyata + sinematik</td><td>Hyper-realistic cinematic</td><td>"Hyper-realistic cinematic portrait of a man..."</td></tr>
+        <tr><td>Film blockbuster</td><td>Cinematic blockbuster still</td><td>"Ultra-realistic cinematic blockbuster still..."</td></tr>
+        <tr><td>3D animasi</td><td>3D cinematic Pixar-style render</td><td>"3D cinematic illustration, festive quality..."</td></tr>
+        <tr><td>Dokumenter</td><td>RAW documentary photography</td><td>"RAW brutal documentary-style, GoPro feel..."</td></tr>
+        <tr><td>Iklan</td><td>Commercial advertising photography</td><td>"High-end commercial advertising photography..."</td></tr>
+        <tr><td>Grunge</td><td>Grungy weathered distressed urban decay</td><td>"Grungy distressed aesthetic, cracked walls..."</td></tr>
+        <tr><td>Lo-fi</td><td>Lo-fi realism, intentional imperfection</td><td>"Lo-fi realism, film grain, analog feel..."</td></tr>
+      </table></div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l3">
+    <div class="layer-head" onclick="tog('l3')">
+      <div class="layer-num">03</div>
+      <div class="layer-info"><div class="layer-name">Deskripsi Subjek</div><div class="layer-hint">Siapa — jenis kelamin, usia, ciri fisik utama</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Formula:</span>
+A [gender] [usia] [etnis/ciri fisik] man/woman.
+
+<span class="cgr">// Contoh penggunaan nyata:</span>
+"A middle-aged Asian man with long salt-and-pepper hair and a beard."
+"A young Muslim man with defined facial features and dark intense eyes."
+"A tall muscular man with weathered skin and calm expression."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l4">
+    <div class="layer-head" onclick="tog('l4')">
+      <div class="layer-num">04</div>
+      <div class="layer-info"><div class="layer-name">Ekspresi Wajah</div><div class="layer-hint">Ekspresi + karakter emosi yang terpancar — bukan sekadar "senyum"</div></div>
+      <span class="lbadge lb-blue">PENTING</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"...gentle warm smile, calm and confident expression,
+eyes reflecting quiet strength and peace."
+
+"...candid natural laughter, eyes crinkling at corners,
+genuine joy not forced smile."
+
+"...fierce battle-ready expression, intense piercing gaze,
+unshakeable determination in the eyes."</div>
+      <div class="hl hl-blue" style="margin-top:10px"><strong>Tips:</strong> Tambahkan "vibe" setelah ekspresi. Bukan hanya "smiling" tapi "gentle warm smile, eyes reflecting quiet confidence." Ini yang memberi karakter ke gambar.</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l5">
+    <div class="layer-head" onclick="tog('l5')">
+      <div class="layer-num">05</div>
+      <div class="layer-info"><div class="layer-name">Outfit / Pakaian</div><div class="layer-hint">Merek + warna + bahan + aksesori — sangat spesifik</div></div>
+      <span class="lbadge lb-red">WAJIB DETAIL</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Wearing a black Guns N' Roses graphic t-shirt,
+slim black jeans, white Converse Chuck 70s high-tops,
+silver chain necklace."
+
+"Premium white baju koko with subtle gold embroidery,
+black peci, wooden tasbih in left hand."
+
+"Dark gray textured denim jacket with leather sleeves,
+pale beige t-shirt underneath, light wash rolled-cuff jeans,
+gray suede sneakers, Ray-Ban square sunglasses."</div>
+      <div class="hl" style="margin-top:10px"><strong>⚠️ Override Bias Pakaian:</strong> Kalau di foto referensi kamu pakai kaos hitam, AI cenderung mempertahankannya. Solusi:<br><em>"DO NOT use clothing from reference photo. Subject MUST wear: [outfit baru]."</em></div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l6">
+    <div class="layer-head" onclick="tog('l6')">
+      <div class="layer-num">06</div>
+      <div class="layer-info"><div class="layer-name">Aksi & Pose</div><div class="layer-hint">Apa yang sedang dilakukan — gerakan, posisi, gesture</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Standing tall with arms crossed, confident powerful posture,
+feet slightly apart, weight balanced."
+
+"Walking casually through busy city street,
+relaxed natural stride, one hand in pocket."
+
+"Skydiving spread eagle position, arms and legs wide open,
+body flat facing down toward earth far below."
+
+"Sitting relaxed on a high rock, one foot down,
+one foot slightly up, body leaning back naturally,
+one hand resting on rock, other on knee."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l7">
+    <div class="layer-head" onclick="tog('l7')">
+      <div class="layer-num">07</div>
+      <div class="layer-info"><div class="layer-name">Objek Hero / Prop</div><div class="layer-hint">Elemen visual pendamping — sering dibuat oversized</div></div>
+      <span class="lbadge lb-blue">SITUASIONAL</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Skala lemah vs kuat:</span>
+❌ "a giant nastar jar"
+✅ "an oversized nastar jar 3x the height of a human —
+   the man looks tiny beside its monumental size,
+   the jar towers high above his full standing height"
+
+<span class="cg">// Contoh penggunaan nyata:</span>
+"A giant tempeyek kacang bilis, overwhelmingly massive,
+the size of a small car, slightly tilted as if about to fall,
+crispy golden brown texture with visible peanuts and anchovies."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l8">
+    <div class="layer-head" onclick="tog('l8')">
+      <div class="layer-num">08</div>
+      <div class="layer-info"><div class="layer-name">Lensa Kamera (Focal Length)</div><div class="layer-hint">mm — menentukan distorsi dan proporsi gambar</div></div>
+      <span class="lbadge lb-blue">PENTING</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="tbl"><table>
+        <tr><th>Lensa</th><th>Efek</th><th>Contoh Penggunaan</th></tr>
+        <tr><td>8-10mm Fisheye</td><td>Distorsi bulat ekstrem</td><td>"10mm fisheye lens, extreme distortion, GoPro feel"</td></tr>
+        <tr><td>16-24mm Wide</td><td>Lebar dramatis</td><td>"ultra wide 16mm lens, forced perspective"</td></tr>
+        <tr><td>35mm</td><td>Natural, candid</td><td>"35mm lens, natural perspective, street feel"</td></tr>
+        <tr><td>85mm Portrait</td><td>Flattering, bokeh</td><td>"85mm portrait lens, creamy background bokeh"</td></tr>
+        <tr><td>ARRI Alexa</td><td>Kualitas film Hollywood</td><td>"shot on ARRI Alexa, anamorphic lens"</td></tr>
+        <tr><td>Sony A7RIV</td><td>Foto profesional natural</td><td>"shot on Sony A7RIV, 85mm, f/1.8"</td></tr>
+      </table></div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l9">
+    <div class="layer-head" onclick="tog('l9')">
+      <div class="layer-num">09</div>
+      <div class="layer-info"><div class="layer-name">Aperture (f/stop)</div><div class="layer-hint">Menentukan seberapa blur backgroundnya</div></div>
+      <span class="lbadge lb-blue">PENTING</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="tbl"><table>
+        <tr><th>f-stop</th><th>Efek</th><th>Contoh Penggunaan</th></tr>
+        <tr><td>f/1.4 – f/1.8</td><td>Bokeh ekstrem, background blur total</td><td>"f/1.8 aperture, extreme shallow depth of field"</td></tr>
+        <tr><td>f/2.0 – f/2.8</td><td>Bokeh indah, subjek tajam</td><td>"f/2.8, beautiful background bokeh, sharp subject"</td></tr>
+        <tr><td>f/4.0 – f/5.6</td><td>Bokeh sedang</td><td>"f/4.0, moderate depth of field"</td></tr>
+        <tr><td>f/8.0 – f/11</td><td>Semua tajam</td><td>"f/8, deep focus, everything sharp front to back"</td></tr>
+      </table></div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l10">
+    <div class="layer-head" onclick="tog('l10')">
+      <div class="layer-num">10</div>
+      <div class="layer-info"><div class="layer-name">Sudut Kamera & Komposisi</div><div class="layer-hint">Dari mana gambar dilihat</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="tbl"><table>
+        <tr><th>Sudut</th><th>Inggris</th><th>Contoh Penggunaan</th></tr>
+        <tr><td>Dari bawah ekstrem</td><td>extreme low angle, worm's eye view</td><td>"extreme low angle, worm's eye view, camera on ground"</td></tr>
+        <tr><td>Dari bawah sedikit</td><td>low angle shot</td><td>"low angle shot, camera below eye level"</td></tr>
+        <tr><td>Setinggi mata</td><td>eye level shot</td><td>"eye level, natural perspective"</td></tr>
+        <tr><td>Dari atas langsung</td><td>top-down, bird's eye view</td><td>"top-down overhead view, looking straight down"</td></tr>
+        <tr><td>Frame miring</td><td>Dutch angle, canted frame</td><td>"Dutch angle, 15 degree tilt, cinematic tension"</td></tr>
+        <tr><td>Ilusi skala</td><td>forced perspective</td><td>"forced perspective, exaggerated depth and scale"</td></tr>
+      </table></div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l11">
+    <div class="layer-head" onclick="tog('l11')">
+      <div class="layer-num">11</div>
+      <div class="layer-info"><div class="layer-name">Latar / Setting</div><div class="layer-hint">Lokasi, waktu, elemen lingkungan</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Clean white infinite studio background,
+soft drop shadows, seamless floor-wall transition."
+
+"Busy city street surrounded by towering skyscrapers,
+wet asphalt reflecting golden hour light,
+pedestrians blurred in background."
+
+"Dim underground sewer room — cracked concrete walls,
+exposed pipes, single practical light source above,
+atmospheric fog and moisture in the air."
+
+"Modern mosque rooftop at golden hour dawn,
+city panorama visible in background,
+mist over distant buildings."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l12">
+    <div class="layer-head" onclick="tog('l12')">
+      <div class="layer-num">12</div>
+      <div class="layer-info"><div class="layer-name">Mood / Suasana Emosional</div><div class="layer-hint">Kata suasana yang memberi "jiwa" ke gambar</div></div>
+      <span class="lbadge lb-blue">PENTING</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"...epic triumphant heroic energy, larger-than-life presence."
+"...festive Eid celebration atmosphere, warm and joyful."
+"...melancholic and reflective, quiet poetic stillness."
+"...raw adrenaline, heart-pounding excitement, full of energy."
+"...90s nostalgia, warm retro feeling, like a forgotten photograph."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l13">
+    <div class="layer-head" onclick="tog('l13')">
+      <div class="layer-num">13</div>
+      <div class="layer-info"><div class="layer-name">Portrait Lighting Spesifik</div><div class="layer-hint">Teknik pencahayaan studio profesional</div></div>
+      <span class="lbadge lb-purple">ADVANCED</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="tbl"><table>
+        <tr><th>Teknik</th><th>Efek</th><th>Contoh Penggunaan</th></tr>
+        <tr><td>Rembrandt lighting</td><td>Segitiga cahaya kecil di pipi</td><td>"Rembrandt lighting, triangle highlight on cheek"</td></tr>
+        <tr><td>Butterfly lighting</td><td>Bayangan di bawah hidung</td><td>"butterfly lighting, glamorous fashion feel"</td></tr>
+        <tr><td>Split lighting</td><td>Setengah wajah terang gelap</td><td>"split lighting, half face in shadow"</td></tr>
+        <tr><td>Rim / Edge light</td><td>Garis cahaya di tepi tubuh</td><td>"golden rim light on costume edges, separation from bg"</td></tr>
+        <tr><td>High-key</td><td>Terang merata</td><td>"high-key studio lighting, soft even shadows"</td></tr>
+        <tr><td>Chiaroscuro</td><td>Gelap kontras tinggi</td><td>"low-key chiaroscuro, deep dramatic shadows"</td></tr>
+      </table></div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l14">
+    <div class="layer-head" onclick="tog('l14')">
+      <div class="layer-num">14</div>
+      <div class="layer-info"><div class="layer-name">Pencahayaan Umum</div><div class="layer-hint">Sumber, arah, waktu cahaya</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Cinematic backlight from rising sun, golden rim light
+on costume edges, soft fill light from front,
+volumetric god rays piercing through morning clouds."
+
+"High-key professional studio lighting, soft even shadows,
+clean bright tone, slight warm tint — commercial quality."
+
+"Single dim practical light source from above,
+deep atmospheric shadows, moisture in air,
+moody underexposed corners." (untuk sewer setting)</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l15">
+    <div class="layer-head" onclick="tog('l15')">
+      <div class="layer-num">15</div>
+      <div class="layer-info"><div class="layer-name">Color Grading</div><div class="layer-hint">Palet warna keseluruhan — seperti filter film profesional</div></div>
+      <span class="lbadge lb-blue">PENTING</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Color grading: cinematic teal-orange,
+warm golden highlights, cool teal deep shadows."
+
+"Desaturated high contrast color grade,
+slightly cool tone, gritty authentic feel —
+like a documentary film."
+
+"Cinematic sunset tone: warm amber highlights,
+deep blue ocean in background, rich saturated sky."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l16">
+    <div class="layer-head" onclick="tog('l16')">
+      <div class="layer-num">16</div>
+      <div class="layer-info"><div class="layer-name">Tekstur & Detail Mikro</div><div class="layer-hint">Detail kecil yang bikin gambar terasa mahal dan nyata</div></div>
+      <span class="lbadge lb-purple">PEMBEDA</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Visible pores on skin, authentic sweat on forehead,
+realistic skin texture — NOT smooth, NOT beauty filter."
+
+"Crispy golden brown food texture, visible individual
+peanuts and anchovies, realistic crunch detail."
+
+"Subtle film grain overlay, slight chromatic aberration
+at frame edges, light vignette at corners —
+Kodak Portra 400 analog feel."
+
+"Hair and clothing slightly moving in gentle wind,
+golden dust particles floating in warm air."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l17">
+    <div class="layer-head" onclick="tog('l17')">
+      <div class="layer-num">17</div>
+      <div class="layer-info"><div class="layer-name">Efek Dinamis</div><div class="layer-hint">Motion, partikel, depth of field, explosion</div></div>
+      <span class="lbadge lb-blue">PENTING</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Contoh penggunaan nyata:</span>
+"Shallow depth of field, subject razor sharp,
+background blurred into creamy bokeh."
+
+"Food explosion effect — nastar cookies flying outward
+toward camera, pieces breaking mid-air,
+crumbs scattered in all directions."
+
+"Tiny people below looking up in amazement,
+some taking photos with phones,
+crowds stopping to stare, sense of awe and wonder."
+
+<span class="cg">// Untuk bahan video — WAJIB tambahkan:</span>
+"Shallow depth of field, subject centered with
+generous negative space around, dynamic motion implied,
+hair and clothing slightly moving — NO text overlays."</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l18">
+    <div class="layer-head" onclick="tog('l18')">
+      <div class="layer-num">18</div>
+      <div class="layer-info"><div class="layer-name">Kualitas Teknis & Tipografi</div><div class="layer-hint">Resolusi, kamera, teks dalam gambar</div></div>
+      <span class="lbadge lb-gold">WAJIB</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Kualitas:</span>
+"8K ultra-detailed, sharp focus, HDR,
+shot on ARRI Alexa, cinematic color grading,
+vertical 9:16 format." (Gemini)
+
+"8K, ultra-detailed, HDR.
+--ar 9:16 --v 7 --style raw --q 2" (Midjourney)
+
+<span class="cg">// Tipografi (jika ada teks di gambar):</span>
+"Typography layout (left area, clean negative space):
+- 'Selamat Hari Raya Idul Fitri' (large, bold, gold)
+- Arabic calligraphy (medium, elegant white)
+- 'Dari Keluarga Besar Wewith' (small, bottom)"</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="l19">
+    <div class="layer-head" onclick="tog('l19')">
+      <div class="layer-num">19</div>
+      <div class="layer-info"><div class="layer-name">Negative Prompt</div><div class="layer-hint">Semua yang TIDAK boleh ada — selalu paling akhir</div></div>
+      <span class="lbadge lb-red">SELALU ADA</span><span class="layer-arr">▶</span>
+    </div>
+    <div class="layer-body"><div class="layer-body-in">
+      <div class="code"><span class="cg">// Universal:</span>
+Avoid: cartoon, anime, CGI, bad anatomy, extra limbs,
+distorted face, watermark, blurry, plastic skin,
+flat lighting, AI generated look, overexposed, artifacts.
+
+<span class="cg">// Tambahan untuk dua subjek / giant:</span>
+Avoid: deformed anatomy, elongated neck, giraffe neck,
+merged bodies, overlapping limbs, floating body parts,
+extra fingers, wrong number of people.
+
+<span class="cg">// Tambahan untuk portrait wajah:</span>
+Avoid: altered facial features, wrong skin tone,
+smoothed skin, beauty filter, AI beautification.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===== KAMUS ===== -->
+<div class="sec" id="sec-kamus">
+  <div class="sec-head">
+    <div class="sec-eye">Referensi Mandiri</div>
+    <div class="sec-title">Kamus Visual</div>
+    <div class="sec-desc">Indonesia → Inggris dengan contoh penggunaan langsung di dalam kalimat prompt. Gunakan ini sebagai acuan kapanpun dibutuhkan.</div>
+  </div>
+
+  <div class="kamus-search">
+    <span class="kamus-icon">🔍</span>
+    <input class="kamus-inp" placeholder="Cari kata kunci..." oninput="cariKamus(this.value)">
+  </div>
+
+  <div id="kamus-wrap">
+
+    <div class="kamus-sec" data-label="gaya">
+      <div class="sub-label">Gaya Visual</div>
+      <div class="tbl"><table>
+        <tr><th>Indonesia</th><th>Inggris</th><th>Contoh di Prompt</th></tr>
+        <tr><td>Ultra realistis sinematik</td><td>Hyper-realistic cinematic</td><td>"Hyper-realistic cinematic portrait of a man standing..."</td></tr>
+        <tr><td>Film blockbuster</td><td>Cinematic blockbuster still</td><td>"Ultra-realistic cinematic blockbuster still, shot on..."</td></tr>
+        <tr><td>3D seperti Pixar</td><td>3D cinematic Pixar-style render</td><td>"3D cinematic illustration, festive commercial quality..."</td></tr>
+        <tr><td>Foto dokumenter mentah</td><td>RAW documentary photography</td><td>"RAW brutal documentary-style, GoPro action cam feel..."</td></tr>
+        <tr><td>Iklan produk</td><td>Commercial advertising photography</td><td>"High-end commercial advertising photography, product..."</td></tr>
+        <tr><td>Foto majalah fashion</td><td>Editorial fashion photography</td><td>"Editorial fashion photography, magazine quality spread..."</td></tr>
+        <tr><td>Gelap dramatis</td><td>Dark moody noir cinematic</td><td>"Dark moody noir cinematic, deep shadows, rain-soaked..."</td></tr>
+        <tr><td>Kotor lusuh kasar</td><td>Grungy weathered distressed urban decay</td><td>"Grungy distressed aesthetic, peeling paint, cracked..."</td></tr>
+        <tr><td>Realis apa adanya</td><td>Lo-fi realism, intentional imperfection</td><td>"Lo-fi realism, film grain, slight blur, human and raw..."</td></tr>
+        <tr><td>Futuristik neon</td><td>Cyberpunk neon noir</td><td>"Cyberpunk neon noir, rain-soaked streets, electric blue..."</td></tr>
+        <tr><td>Tahun 2000an</td><td>Y2K aesthetic, chrome, holographic</td><td>"Y2K aesthetic, chrome metallic surfaces, holographic..."</td></tr>
+      </table></div>
+    </div>
+
+    <div class="kamus-sec" data-label="kamera">
+      <div class="sub-label">Lensa, Sudut & Kamera</div>
+      <div class="tbl"><table>
+        <tr><th>Indonesia</th><th>Inggris</th><th>Contoh di Prompt</th></tr>
+        <tr><td>Lensa fisheye</td><td>fisheye lens, 8-10mm</td><td>"10mm fisheye lens, extreme distortion, GoPro mounted..."</td></tr>
+        <tr><td>Lensa lebar dramatis</td><td>ultra wide angle, 16-24mm</td><td>"ultra wide 16mm lens, forced perspective scale..."</td></tr>
+        <tr><td>Lensa portrait</td><td>85mm portrait lens</td><td>"85mm portrait lens, f/1.8, creamy background bokeh..."</td></tr>
+        <tr><td>Blur background ekstrem</td><td>f/1.4–f/1.8 aperture</td><td>"f/1.8 aperture, extreme shallow depth of field..."</td></tr>
+        <tr><td>Semua tajam</td><td>f/8–f/11 aperture</td><td>"f/8, deep focus, everything sharp front to back..."</td></tr>
+        <tr><td>Dari bawah ekstrem</td><td>extreme low angle, worm's eye view</td><td>"extreme low angle, worm's eye view, camera on ground..."</td></tr>
+        <tr><td>Frame miring</td><td>Dutch angle, canted framing</td><td>"Dutch angle, 15 degree tilt, cinematic tension feel..."</td></tr>
+        <tr><td>Ilusi skala</td><td>forced perspective</td><td>"forced perspective, exaggerated depth, tiny humans..."</td></tr>
+        <tr><td>Kamera film Hollywood</td><td>shot on ARRI Alexa</td><td>"shot on ARRI Alexa, anamorphic lens, film quality..."</td></tr>
+        <tr><td>Kamera foto profesional</td><td>shot on Sony A7RIV</td><td>"shot on Sony A7RIV, 24mm, f/8, natural pores visible..."</td></tr>
+      </table></div>
+    </div>
+
+    <div class="kamus-sec" data-label="cahaya">
+      <div class="sub-label">Pencahayaan</div>
+      <div class="tbl"><table>
+        <tr><th>Indonesia</th><th>Inggris</th><th>Contoh di Prompt</th></tr>
+        <tr><td>Cahaya golden hour</td><td>golden hour warm sunlight</td><td>"golden hour warm backlight, orange sky behind subject..."</td></tr>
+        <tr><td>Garis cahaya tepi tubuh</td><td>rim light, edge lighting</td><td>"golden rim light on costume edges, hero separation..."</td></tr>
+        <tr><td>Sinar menembus celah</td><td>volumetric god rays</td><td>"volumetric god rays piercing between skyscrapers..."</td></tr>
+        <tr><td>Studio terang bersih</td><td>high-key studio lighting</td><td>"high-key studio lighting, soft even shadows, clean..."</td></tr>
+        <tr><td>Gelap kontras tinggi</td><td>low-key chiaroscuro</td><td>"low-key chiaroscuro, deep shadows, single key light..."</td></tr>
+        <tr><td>Segitiga cahaya di pipi</td><td>Rembrandt lighting</td><td>"Rembrandt lighting, triangle highlight on lower cheek..."</td></tr>
+        <tr><td>Setengah wajah terang</td><td>split lighting</td><td>"split lighting, exactly half face in bright light..."</td></tr>
+        <tr><td>Cahaya langit biru malam</td><td>blue hour cool twilight</td><td>"blue hour cool twilight, city lights beginning to glow..."</td></tr>
+        <tr><td>Cahaya satu sumber redup</td><td>single dim practical light</td><td>"single dim light source above, deep atmospheric shadows..."</td></tr>
+      </table></div>
+    </div>
+
+    <div class="kamus-sec" data-label="efek">
+      <div class="sub-label">Efek & Motion</div>
+      <div class="tbl"><table>
+        <tr><th>Indonesia</th><th>Inggris</th><th>Contoh di Prompt</th></tr>
+        <tr><td>Background blur indah</td><td>shallow depth of field, bokeh</td><td>"shallow depth of field, subject sharp, background bokeh..."</td></tr>
+        <tr><td>Semua tajam</td><td>deep focus, everything sharp</td><td>"deep focus, sharp from foreground to background..."</td></tr>
+        <tr><td>Makanan meledak</td><td>food explosion effect</td><td>"food explosion — cookies flying toward camera, mid-air..."</td></tr>
+        <tr><td>Grain film analog</td><td>subtle film grain overlay</td><td>"subtle film grain, slight chromatic aberration at edges..."</td></tr>
+        <tr><td>Pantulan di air</td><td>reflection on wet surface</td><td>"wet asphalt reflecting neon lights, mirror reflection..."</td></tr>
+        <tr><td>Rambut bertiup angin</td><td>hair moving in gentle wind</td><td>"hair and clothing slightly moving in gentle breeze..."</td></tr>
+        <tr><td>Keluar dari layar</td><td>bursting through screen</td><td>"bursting out through torn smartphone screen, 3D illusion..."</td></tr>
+        <tr><td>Keluar dari komik</td><td>stepping out of comic book</td><td>"half-body emerging from giant open comic book page..."</td></tr>
+        <tr><td>Partikel emas melayang</td><td>golden dust particles floating</td><td>"golden dust particles floating in warm air around subject..."</td></tr>
+      </table></div>
+    </div>
+
+    <div class="kamus-sec" data-label="kualitas">
+      <div class="sub-label">Kualitas & Parameter</div>
+      <div class="tbl"><table>
+        <tr><th>Kata Kunci</th><th>Arti</th><th>Contoh di Prompt</th></tr>
+        <tr><td>8K ultra-detailed</td><td>Kualitas tertinggi, detail ekstrem</td><td>"8K ultra-detailed, every pore and texture visible..."</td></tr>
+        <tr><td>shot on ARRI Alexa</td><td>Kamera film Hollywood</td><td>"shot on ARRI Alexa, cinematic film quality..."</td></tr>
+        <tr><td>Kodak Portra 400</td><td>Film analog hangat creamy</td><td>"Kodak Portra 400 film stock, warm analog tone..."</td></tr>
+        <tr><td>vertical 9:16 format</td><td>Format vertikal (Gemini)</td><td>"...HDR, shot on ARRI Alexa, vertical 9:16 format."</td></tr>
+        <tr><td>--ar 9:16 --v 7 --style raw</td><td>Parameter Midjourney vertikal</td><td>"...8K, HDR. --ar 9:16 --v 7 --style raw --q 2"</td></tr>
+        <tr><td>[0-3s] [3-8s]</td><td>Timestamp Seedance per scene</td><td>"[0-3s]: slow zoom in... [3-8s]: pan to face..."</td></tr>
+      </table></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TREN VIRAL ===== -->
+<div class="sec" id="sec-tren">
+  <div class="sec-head">
+    <div class="sec-eye">Tren 2026</div>
+    <div class="sec-title">Gaya & Tren Viral</div>
+    <div class="sec-desc">Gaya yang sedang mendominasi TikTok, Instagram, dan Pinterest. Setiap tren punya Template siap pakai di tab Template.</div>
+  </div>
+  <div class="hl"><strong>Insight:</strong> Menguasai cara membuat konten dalam gaya-gaya ini = potensi viral organik tinggi tanpa iklan. Gunakan Prompt Builder untuk langsung mencoba.</div>
+  <div class="tren-grid">
+    <div class="tren-card"><div class="tren-icon">🎬</div><div class="tren-name">Hyper-Realistic Cinematic</div><div class="tren-desc">Paling timeless dan serbaguna. Terlihat seperti foto nyata tapi diambil sinematografer film kelas dunia.</div><div class="tren-kw">hyper-realistic cinematic · shot on ARRI Alexa · golden hour · rim light · shallow DOF</div></div>
+    <div class="tren-card"><div class="tren-icon">🎭</div><div class="tren-name">Crossover Film & Anime</div><div class="tren-desc">Foto seolah bersama karakter film atau aktor terkenal. Setting sewer/dim room untuk nuansa 90an autentik.</div><div class="tren-kw">ultra realistic fisheye selfie · dim sewer room · characters integrated · 90s nostalgia</div></div>
+    <div class="tren-card"><div class="tren-icon">📦</div><div class="tren-name">Action Figure / Toy</div><div class="tren-desc">Foto diri menjadi figur mainan 3D dalam kotak action figure. Viral karena "main character energy."</div><div class="tren-kw">3D collectible action figure · inside packaging box · transparent window · themed</div></div>
+    <div class="tren-card"><div class="tren-icon">📸</div><div class="tren-name">Lo-Fi Realism / Anti-AI</div><div class="tren-desc">Sengaja tambahkan grain, blur, light leak supaya terlihat manusiawi. Gen Z sangat menyukai ini.</div><div class="tren-kw">lo-fi realism · film grain · light leak · intentional imperfection · 35mm analog</div></div>
+    <div class="tren-card"><div class="tren-icon">🌃</div><div class="tren-name">Cyberpunk / Neon Noir</div><div class="tren-desc">Jalan kota hujan deras, neon reflection di aspal basah, midnight. Selalu sinematik dan selalu viral.</div><div class="tren-kw">cyberpunk neon noir · rain-soaked streets · neon reflections · electric blue magenta</div></div>
+    <div class="tren-card"><div class="tren-icon">💿</div><div class="tren-name">Y2K Aesthetic</div><div class="tren-desc">Chrome text, plastik glossy, holographic, early 2000s energy. Mendominasi TikTok 2026.</div><div class="tren-kw">Y2K aesthetic · chrome metallic · holographic · bubblegum pink silver · glossy plastic</div></div>
+    <div class="tren-card"><div class="tren-icon">⏳</div><div class="tren-name">Era Swap / Time Travel</div><div class="tren-desc">Menempatkan diri di era berbeda — 1920s, Wild West, Victorian — dengan outfit era yang sesuai.</div><div class="tren-kw">placed in 1920s ballroom · outfit adjusted to era · lighting matching period · immersive</div></div>
+    <div class="tren-card"><div class="tren-icon">📱</div><div class="tren-name">Screen Burst Effect</div><div class="tren-desc">Subjek muncul keluar dari layar smartphone menembus dimensi. Efek 3D illusion yang sangat imersif.</div><div class="tren-kw">bursting through torn smartphone screen · 3D illusion · low angle · dynamic pose</div></div>
+    <div class="tren-card"><div class="tren-icon">📚</div><div class="tren-name">Comic Book Portal</div><div class="tren-desc">Subjek keluar dari halaman buku komik raksasa. Ada dunia komik dan dunia nyata dalam satu frame.</div><div class="tren-kw">stepping out of giant comic book · half-body emerging · illustrated page · dynamic</div></div>
+    <div class="tren-card"><div class="tren-icon">🎨</div><div class="tren-name">Grunge / Urban Decay</div><div class="tren-desc">Dinding retak, karat, cat mengelupas. Estetika rock 90an yang timeless dan selalu keren.</div><div class="tren-kw">grungy texture · weathered · distressed · rust · peeling paint · cracked walls · raw</div></div>
+    <div class="tren-card"><div class="tren-icon">🌿</div><div class="tren-name">Double Exposure</div><div class="tren-desc">Dua gambar digabung — portrait dengan lansekap alam atau elemen simbolik yang bermakna.</div><div class="tren-kw">cinematic double exposure poster · silhouette merged with landscape · symbolic elements</div></div>
+    <div class="tren-card"><div class="tren-icon">🃏</div><div class="tren-name">Shattered Playing Card</div><div class="tren-desc">Poster kartu remi yang hancur dengan subjek sebagai karakter utama. Dark fantasy yang artistik.</div><div class="tren-kw">shattered playing card poster · dark fantasy · ornate wardrobe · ancient cracked stone</div></div>
+  </div>
+</div>
+
+<!-- ===== TAKTIK ===== -->
+<div class="sec" id="sec-taktik">
+  <div class="sec-head">
+    <div class="sec-eye">Level Lanjut</div>
+    <div class="sec-title">Taktik Khusus</div>
+    <div class="sec-desc">Trik spesifik yang membedakan hasil biasa dengan hasil luar biasa.</div>
+  </div>
+  <div class="card"><div class="card-title">🔒 Taktik 1 — Upload Foto Referensi yang Benar</div><div class="card-body">Jangan upload foto lalu tulis prompt panjang secara bercampur. Upload foto dulu → lalu tulis prompt terstruktur dengan lapisan yang jelas. Referensi wajah selalu di baris pertama.</div></div>
+  <div class="card"><div class="card-title">📏 Taktik 2 — Skala Ekstrem dengan Perbandingan Konkret</div><div class="card-body">Kata "giant" saja tidak cukup. Selalu gunakan perbandingan konkret: "the size of a minivan" · "towers above his full height" · "man looks like a tiny figure next to it" · "overwhelmingly massive."</div></div>
+  <div class="card"><div class="card-title">👕 Taktik 3 — Override Bias Pakaian AI</div><div class="card-body">AI cenderung mempertahankan pakaian dari foto referensi. Solusi: "DO NOT use clothing from reference photo. Subject MUST wear ONLY: [outfit detail]. Absolutely NO reference clothing."</div></div>
+  <div class="card"><div class="card-title">🦴 Taktik 4 — Negative Prompt untuk Anatomi Kompleks</div><div class="card-body">Untuk dua subjek besar atau pose kompleks: "Avoid: deformed anatomy, elongated neck, giraffe neck, merged bodies, overlapping limbs, floating body parts, extra fingers."</div></div>
+  <div class="card"><div class="card-title">🎬 Taktik 5 — Siapkan Gambar untuk Video</div><div class="card-body">Dari awal pikirkan apakah gambar akan dijadikan video. Tambahkan: "shallow depth of field, generous negative space around subject, wide composition, dynamic motion implied, NO text overlays."</div></div>
+  <div class="card"><div class="card-title">🔍 Taktik 6 — Evaluasi Hasil yang Gagal</div>
+  <div class="card-body">Identifikasi lapisan yang bermasalah — jangan tulis ulang semua:</div>
+  <div class="code" style="margin-top:10px">Wajah berbeda     → Kuatkan Lapisan 1
+Outfit salah       → Tambah DO NOT/MUST di Lapisan 5
+Skala tidak tepat  → Perbandingan konkret di Lapisan 7
+Pencahayaan flat   → Perjelas Lapisan 13-14
+Terasa CGI         → Tambah "shot on ARRI Alexa" + --style raw
+Anatomi rusak      → Perkuat Lapisan 19</div></div>
+</div>
+
+<!-- ===== PLATFORM ===== -->
+<div class="sec" id="sec-platform">
+  <div class="sec-head">
+    <div class="sec-eye">Tools AI</div>
+    <div class="sec-title">Panduan Platform</div>
+    <div class="sec-desc">Semua 19 lapisan berlaku di semua platform. Yang beda hanya format penulisan parameter teknisnya.</div>
+  </div>
+  <div class="plat-grid">
+    <div class="plat-card" style="border-color:var(--gold)">
+      <div class="plat-name">Gemini <span class="pbadge pb-main">UTAMA</span><span class="pbadge pb-free">GRATIS</span></div>
+      <div class="divider"></div>
+      <div class="card-body"><strong>Format:</strong> Kalimat biasa, tidak ada <code>--</code><br><strong>Rasio:</strong> "vertical 9:16 format"<br><strong>Negative:</strong> "Avoid: [daftar]"<br><strong>Tips:</strong> Upload foto referensi dulu, lalu tulis prompt.</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-name">Google Flow <span class="pbadge pb-free">GRATIS</span></div>
+      <div class="divider"></div>
+      <div class="card-body"><strong>Untuk:</strong> Image-to-video<br><strong>Input:</strong> Gambar Gemini + prompt gerakan<br><strong>Contoh:</strong> "slow zoom in toward face, hair gently moving, 5 seconds, cinematic"</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-name">Midjourney <span class="pbadge pb-paid">BERBAYAR</span></div>
+      <div class="divider"></div>
+      <div class="card-body"><strong>Format:</strong> Kalimat + parameter <code>--</code> di akhir<br><strong>Parameter:</strong> <code>--ar 9:16 --v 7 --style raw --q 2</code><br><strong>Negative:</strong> <code>--no cartoon, anime, bad anatomy</code></div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-name">Leonardo AI <span class="pbadge pb-lim">GRATIS TERBATAS</span></div>
+      <div class="divider"></div>
+      <div class="card-body"><strong>Format:</strong> Kalimat biasa, negative di kotak terpisah<br><strong>Keunggulan:</strong> Face lock built-in<br><strong>Gratis:</strong> ~150 token/hari</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-name">Higgsfield <span class="pbadge pb-paid">KREDIT</span></div>
+      <div class="divider"></div>
+      <div class="card-body"><strong>Model:</strong> Nano Banana Pro (Gemini 3)<br><strong>Format:</strong> Kalimat biasa, akurat mengikuti prompt<br><strong>Kredit gratis:</strong> Cari giveaway di X.com</div>
+    </div>
+    <div class="plat-card">
+      <div class="plat-name">Seedance 2.0 <span class="pbadge pb-paid">VIA HIGGSFIELD</span></div>
+      <div class="divider"></div>
+      <div class="card-body"><strong>Untuk:</strong> Text & image to video<br><strong>Format unik:</strong> Timestamp <code>[0-3s]</code> <code>[3-8s]</code><br><strong>Kelebihan:</strong> Hingga 9 foto referensi sekaligus</div>
+    </div>
+  </div>
+  <div class="sub-label">Format Parameter Per Platform</div>
+  <div class="tbl"><table>
+    <tr><th>Platform</th><th>Rasio Aspek</th><th>Negative Prompt</th><th>Kualitas</th></tr>
+    <tr><td>Gemini</td><td>"vertical 9:16 format"</td><td>"Avoid: [daftar]"</td><td>"8K ultra-detailed"</td></tr>
+    <tr><td>Midjourney</td><td>--ar 9:16</td><td>--no [daftar]</td><td>--q 2 --v 7</td></tr>
+    <tr><td>Leonardo</td><td>Pilih di UI</td><td>Kotak terpisah</td><td>Pilih model di UI</td></tr>
+    <tr><td>Higgsfield</td><td>Kalimat biasa</td><td>"Avoid: [daftar]"</td><td>"ultra-realistic, 2K"</td></tr>
+    <tr><td>Seedance</td><td>"aspect ratio 9:16"</td><td>"Avoid: [daftar]"</td><td>"cinematic, 1080p"</td></tr>
+  </table></div>
+</div>
+
+<!-- ===== WORKFLOW ===== -->
+<div class="sec" id="sec-workflow">
+  <div class="sec-head">
+    <div class="sec-eye">Proses Kerja</div>
+    <div class="sec-title">Workflow Lengkap</div>
+    <div class="sec-desc">Dari ide sampai konten siap publish.</div>
+  </div>
+  <div class="sub-label">Image Workflow</div>
+  <div class="wf"><div class="wf-n">1</div><div class="wf-b"><div class="wf-t">Buka Prompt Builder</div><div class="wf-d">Isi semua kolom sesuai kebutuhan → klik Generate → dapat prompt siap pakai.</div></div></div>
+  <div class="wf-line"></div>
+  <div class="wf"><div class="wf-n">2</div><div class="wf-b"><div class="wf-t">Upload & Test di Gemini</div><div class="wf-d">Upload foto referensi dulu → paste prompt → generate. Lihat hasilnya secara keseluruhan.</div></div></div>
+  <div class="wf-line"></div>
+  <div class="wf"><div class="wf-n">3</div><div class="wf-b"><div class="wf-t">Evaluasi per Lapisan</div><div class="wf-d">Kalau kurang tepat → buka tab 19 Lapisan → identifikasi lapisan mana yang bermasalah → perbaiki hanya bagian itu.</div></div></div>
+  <div class="wf-line"></div>
+  <div class="wf"><div class="wf-n">4</div><div class="wf-b"><div class="wf-t">Simpan Prompt yang Berhasil</div><div class="wf-d">Prompt yang menghasilkan gambar bagus = aset. Simpan dan jadikan base untuk konten berikutnya.</div></div></div>
+  <div class="divider"></div>
+  <div class="sub-label">Image → Video Workflow</div>
+  <div class="wf"><div class="wf-n">1</div><div class="wf-b"><div class="wf-t">Pastikan Gambar Video-Ready</div><div class="wf-d">Ada ruang kosong di sekitar subjek? Shallow DOF? Tidak ada teks di gambar? Implied motion di pose?</div></div></div>
+  <div class="wf-line"></div>
+  <div class="wf"><div class="wf-n">2</div><div class="wf-b"><div class="wf-t">Upload ke Google Flow</div><div class="wf-d">Upload gambar hasil Gemini → tulis prompt gerakan: gerakan kamera + gerakan subjek + durasi.</div></div></div>
+  <div class="wf-line"></div>
+  <div class="wf"><div class="wf-n">3</div><div class="wf-b"><div class="wf-t">Contoh Prompt Video</div><div class="wf-d">
+    <div class="code" style="margin-top:8px">"Slow cinematic zoom in toward face,
+hair gently moving in breeze, slight body sway,
+warm golden light flickering softly,
+5 seconds, maintain subject identity throughout."
+
+<span class="cg">// Seedance dengan timestamp:</span>
+[0-3s]: wide establishing shot, slow zoom in
+[3-6s]: medium shot, closer to face, gentle sway
+[6-10s]: close-up, eyes and expression, bokeh bg</div>
+  </div></div></div>
+</div>
+
+<!-- ===== LATIHAN ===== -->
+<div class="sec" id="sec-latihan">
+  <div class="sec-head">
+    <div class="sec-eye">Praktek</div>
+    <div class="sec-title">Latihan Bertahap</div>
+    <div class="sec-desc">Jam terbang yang membuat mahir. Kerjakan dari Level 1.</div>
+  </div>
+  <div class="hl"><strong>Target 30 hari:</strong> Minggu 1 = Level 1 · Minggu 2 = Level 2 · Minggu 3 = Level 3 · Minggu 4 = Level 4</div>
+
+  <div class="lvl">
+    <div class="lvl-head"><div class="lvl-n">1</div><div><div class="lvl-t">Membaca Prompt</div><div class="lvl-s">3 prompt per hari · Minggu 1</div></div></div>
+    <div class="card-body">Baca prompt dari file lamamu. Untuk setiap kalimat jawab: "Lapisan ke berapa ini?" Lalu tutup mata — gambar apa yang muncul?</div>
+    <div class="code" style="margin-top:10px"><span class="cg">// SOAL — Identifikasi lapisan:</span>
+"Hyper-realistic cinematic blockbuster still.
+A giant Asian man with long salt-and-pepper hair,
+gentle warm smile, calm and unbothered expression,
+wearing a black Guns N' Roses t-shirt, black jeans,
+white sneakers, walking casually through a busy city street
+surrounded by skyscrapers. Extreme low angle, worm's eye view.
+Volumetric god rays piercing between skyscrapers,
+warm golden sunlight, cinematic backlight, soft rim light.
+8K ultra-detailed, HDR, shot on ARRI Alexa.
+Avoid: cartoon, bad anatomy, distorted face, watermark."
+
+<span class="cgr">// JAWABAN:</span>
+Lap. 2  = Hyper-realistic cinematic blockbuster still
+Lap. 3  = giant Asian man, salt-and-pepper hair
+Lap. 4  = gentle warm smile, calm unbothered
+Lap. 5  = black GnR t-shirt, black jeans, white sneakers
+Lap. 6  = walking casually through busy city street
+Lap. 10 = city street surrounded by skyscrapers
+Lap. 14 = volumetric god rays, golden sunlight, rim light
+Lap. 18 = 8K, HDR, ARRI Alexa
+Lap. 19 = Avoid: cartoon, bad anatomy, distorted face</div>
+  </div>
+
+  <div class="lvl">
+    <div class="lvl-head"><div class="lvl-n">2</div><div><div class="lvl-t">Modifikasi Sadar</div><div class="lvl-s">1 prompt per hari · Minggu 2</div></div></div>
+    <div class="card-body">Ganti SATU lapisan saja. Generate. Lihat apa yang berubah.</div>
+    <div class="code" style="margin-top:10px"><span class="cg">// Latihan 2A — Ganti pencahayaan:</span>
+Original: "golden hour backlight, golden rim light"
+Ganti ke: "blue hour cool moonlight rim light, city lights"
+→ Rim light harus ikut berubah jadi cool blue, bukan golden
+
+<span class="cg">// Latihan 2B — Ganti aperture:</span>
+Original: "f/8, everything sharp"
+Ganti ke: "f/1.8, shallow depth of field, creamy bokeh"
+→ Background berubah dari tajam jadi blur indah
+
+<span class="cg">// Latihan 2C — Ganti gaya visual:</span>
+Original: "hyper-realistic cinematic"
+Ganti ke: "lo-fi realism, 35mm film grain, intentional imperfection"
+→ Dari "sempurna mahal" jadi "autentik manusiawi"</div>
+  </div>
+
+  <div class="lvl">
+    <div class="lvl-head"><div class="lvl-n">3</div><div><div class="lvl-t">Pakai Prompt Builder</div><div class="lvl-s">1 prompt per hari · Minggu 3</div></div></div>
+    <div class="card-body">Buka tab Prompt Builder → isi semua kolom → generate → test di Gemini → evaluasi → perbaiki.</div>
+    <div class="code" style="margin-top:10px"><span class="cg">// Skenario latihan:</span>
+3A: Portrait kamu duduk santai di kafe, sore hari
+3B: Konten Hari Raya dengan makanan raksasa
+3C: Crossover bersama karakter film favoritmu
+3D: Kamu keluar dari layar smartphone</div>
+  </div>
+
+  <div class="lvl">
+    <div class="lvl-head"><div class="lvl-n">4</div><div><div class="lvl-t">Image to Video</div><div class="lvl-s">3 video · Minggu 4</div></div></div>
+    <div class="card-body">Ambil 3 gambar terbaik → pastikan video-ready → upload ke Google Flow → tulis prompt gerakan → download → edit.</div>
+  </div>
+
+  <div class="card" style="text-align:center;padding:2rem;margin-top:1.5rem;background:var(--gold-bg);border-color:#e8d48a">
+    <div style="font-size:2rem;margin-bottom:8px">🎯</div>
+    <div class="card-title" style="font-size:16px">Ingat Selalu</div>
+    <div class="card-body" style="margin-top:6px;max-width:480px;margin-left:auto;margin-right:auto">File ini adalah pabrik — tapi kamu yang harus menjalankan mesinnya.<br><br><strong>Satu prompt per hari = mahir dalam sebulan.</strong></div>
+  </div>
+</div>
+
+<!-- ===== ROADMAP ===== -->
+<div class="sec" id="sec-roadmap">
+  <div class="sec-head">
+    <div class="sec-eye">Perjalanan ke Depan</div>
+    <div class="sec-title">Roadmap</div>
+    <div class="sec-desc">Dari belajar sampai bisa sharing dan punya produk digital sendiri.</div>
+  </div>
+  <div class="hl"><strong>Ingat:</strong> Kamu tertarik dengan prompt AI bukan karena ingin belajar teknis — tapi karena ingin bisa menciptakan gambar yang membuat orang lain tercengang, dan mengubah kemampuan itu menjadi sesuatu yang bernilai.</div>
+
+  <div class="road-phase"><div class="road-num">Fase 1 · Bulan 1-2</div><div class="road-title">Kuasai Dulu</div><div class="card-body">Praktek setiap hari. Gunakan Prompt Builder. Bangun portofolio minimal 20 gambar bagus dari prompt yang kamu tulis sendiri. Buat minimal 3 video dari gambar tersebut.</div></div>
+
+  <div class="road-phase"><div class="road-num">Fase 2 · Bulan 2-3</div><div class="road-title">Belajar di Depan Audiens</div><div class="card-body">Dokumentasikan perjalanan belajarmu. Bukan pura-pura ahli — tapi tunjukkan prosesnya. Setiap lapisan yang dipelajari = 1 konten. 19 lapisan = minimal 19 konten. 12 tren viral = 12 konten reaktif.</div></div>
+
+  <div class="road-phase"><div class="road-num">Fase 3 · Bulan 3-4</div><div class="road-title">Monetisasi</div><div class="card-body">Template pack · Panduan PDF/HTML · Kelas online · Konsultasi prompt · Preset pack<br><br>Platform: Gumroad · Trakteer · Saweria · Lynk.id</div></div>
+
+  <div class="road-phase"><div class="road-num">Fase 4 · Bulan 4+</div><div class="road-title">Komunitas & Ekspansi</div><div class="card-body">Pembeli produkmu jadi komunitas belajar bersama. Kolaborasi brand, endorsement tool AI, workshop offline.</div></div>
+
+  <div class="card" style="background:var(--brown);border-color:var(--brown);margin-top:1.5rem">
+    <div class="card-title" style="color:var(--cream);font-size:16px;font-family:'Playfair Display',serif">Perjalanan yang Benar</div>
+    <div class="card-body" style="color:rgba(249,246,240,0.7);margin-top:6px">
+      <strong style="color:var(--gold2)">Belajar → Mahir → Hasil nyata → Dokumentasikan → Monetisasi</strong><br><br>
+      Kamu sekarang ada di tahap pertama. File ini — dan mesin di dalamnya — adalah modal awalnya.
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// NAV
+function sw(id, btn) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  btn.classList.add('active');
+  // Hide Quick Start feedback when navigating away
+  const fb = document.getElementById('qs-feedback');
+  if (fb) fb.classList.remove('show');
+  // Scroll to just below the sticky nav
+  const navH = document.querySelector('.nav-wrap')?.offsetHeight || 56;
+  const mainEl = document.querySelector('.main');
+  if (mainEl) {
+    const top = mainEl.getBoundingClientRect().top + window.scrollY - navH - 8;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+function switchTab(id) {
+  // Activate tab without any scroll
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('sec-' + id);
+  if (sec) sec.classList.add('active');
+  const btn = document.querySelector(`.nav-btn[onclick*="${id}"]`);
+  if (btn) btn.classList.add('active');
+}
+
+// LAYER TOGGLE
+function tog(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// KAMUS SEARCH
+function cariKamus(val) {
+  const v = val.toLowerCase().trim();
+  document.querySelectorAll('.kamus-sec').forEach(s => {
+    s.classList.toggle('hidden', v && !s.textContent.toLowerCase().includes(v));
+  });
+}
+
+// PROMPT GENERATOR
+function generatePrompt() {
+  const jenis = document.getElementById('f-jenis').value;
+  const platform = document.getElementById('f-platform').value;
+  const gaya = document.getElementById('f-gaya').value;
+  const mood = document.getElementById('f-mood').value;
+  const wajah = document.getElementById('f-wajah').value;
+  const subjek = document.getElementById('f-subjek').value;
+  const ekspresi = document.getElementById('f-ekspresi').value;
+  const outfit = document.getElementById('f-outfit').value;
+  const aksi = document.getElementById('f-aksi').value;
+  const kamera = document.getElementById('f-kamera').value;
+  const latar = document.getElementById('f-latar').value;
+  const cahaya = document.getElementById('f-cahaya').value;
+  const color = document.getElementById('f-color').value;
+  const prop = document.getElementById('f-prop').value;
+  const teks = document.getElementById('f-teks').value;
+
+  const isMJ = platform.includes('--ar');
+  const ratio = isMJ ? platform : platform;
+
+  let lines = [];
+
+  // Gaya visual
+  lines.push(gaya.charAt(0).toUpperCase() + gaya.slice(1) + '.');
+
+  // Face reference
+  if (wajah === 'yes') {
+    lines.push('Use uploaded photo as exact face reference — maintain 100% identical facial features, bone structure, skin tone. DO NOT alter face.');
+  }
+
+  // Subjek
+  if (subjek) {
+    lines.push('Subject: ' + subjek + '.');
+  }
+
+  // Ekspresi
+  lines.push('Expression: ' + ekspresi + '.');
+
+  // Outfit
+  if (outfit) {
+    lines.push('DO NOT use clothing from reference photo. Wearing: ' + outfit + '.');
+  }
+
+  // Jenis / konsep
+  if (jenis) {
+    lines.push('Concept: ' + jenis + '.');
+  }
+
+  // Aksi
+  if (aksi) {
+    lines.push(aksi.charAt(0).toUpperCase() + aksi.slice(1) + '.');
+  }
+
+  // Prop
+  if (prop) {
+    lines.push(prop.charAt(0).toUpperCase() + prop.slice(1) + '.');
+  }
+
+  // Kamera
+  lines.push(kamera.charAt(0).toUpperCase() + kamera.slice(1) + '.');
+
+  // Latar
+  lines.push(latar.charAt(0).toUpperCase() + latar.slice(1) + '.');
+
+  // Mood
+  lines.push(mood.charAt(0).toUpperCase() + mood.slice(1) + '.');
+
+  // Cahaya
+  lines.push(cahaya.charAt(0).toUpperCase() + cahaya.slice(1) + '.');
+
+  // Color grading
+  lines.push('Color grading: ' + color + '.');
+
+  // Teks
+  if (teks) {
+    lines.push('Typography in image: "' + teks + '" — placed cleanly, premium gold or white font.');
+  }
+
+  // Kualitas
+  if (isMJ) {
+    lines.push('8K ultra-detailed, sharp focus, HDR, cinematic quality.');
+    lines.push(platform);
+    lines.push('--no cartoon, anime, CGI, bad anatomy, extra limbs, distorted face, watermark, blurry, plastic skin, flat lighting, AI look.');
+  } else {
+    lines.push('8K ultra-detailed, sharp focus, HDR, shot on ARRI Alexa, cinematic color grading, ' + ratio + '.');
+    lines.push('Avoid: cartoon, anime, CGI, bad anatomy, extra limbs, distorted face, watermark, blurry, plastic skin, flat lighting, AI generated look.');
+  }
+
+  const result = lines.join('\n');
+  document.getElementById('output-box').textContent = result;
+  document.getElementById('output-wrap').classList.add('visible');
+  document.getElementById('output-wrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// COPY
+function copyPrompt() {
+  const txt = document.getElementById('output-box').textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = 'Tersalin ✓';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'Salin Prompt'; btn.classList.remove('ok'); }, 2500);
+  });
+}
+
+
+
+// ══════════════════════════════════════
+// QUICK START PRESETS
+// ══════════════════════════════════════
+const PRESETS = {
+  cinematic: {
+    name: "Poster Cinematic",
+    jenis: "Superhero epik blockbuster",
+    platform: "vertical 9:16 format",
+    gaya: "ultra-realistic cinematic blockbuster",
+    mood: "epic triumphant heroic energy",
+    ekspresi: "serious focused, determined look",
+    outfit: "black tactical jacket, dark cargo pants, weathered boots",
+    aksi: "standing heroically on rooftop edge, wind blowing jacket, arms crossed",
+    kamera: "extreme low angle worm's eye view, wide angle 16mm",
+    latar: "busy city street surrounded by skyscrapers, golden hour",
+    lighting: "Rembrandt lighting, golden hour backlight, volumetric god rays, cinematic lens flare",
+    grading: "warm golden teal-orange Hollywood blockbuster grade",
+    negatif: "cartoon, anime, CGI look, bad anatomy, watermark, flat lighting, plastic skin, blurry"
+  },
+  motor: {
+    name: "Flyer Motor Brutal",
+    jenis: "Aksi ekstrem dokumenter",
+    platform: "vertical 9:16 format",
+    gaya: "grungy weathered urban decay distressed",
+    mood: "raw adrenaline full of energy",
+    ekspresi: "fierce battle-ready, intense gaze",
+    outfit: "distressed leather jacket, mechanic gloves, black boots, chain necklace",
+    aksi: "crouching next to motorcycle, one hand on throttle, wheel spinning, tire smoke",
+    kamera: "low angle shot, 35mm lens",
+    latar: "wet asphalt night street, neon reflections",
+    lighting: "split lighting, hard rim light, neon orange-purple glow from below",
+    grading: "desaturated gritty teal-orange, high contrast, crushed blacks",
+    negatif: "clean polished look, studio background, happy expression, cartoonish, soft lighting"
+  },
+  dakwah: {
+    name: "Konten Dakwah",
+    jenis: "Portrait personal brand",
+    platform: "vertical 9:16 format",
+    gaya: "dark moody noir cinematic",
+    mood: "calm confident professional",
+    ekspresi: "calm and unbothered, relaxed neutral",
+    outfit: "white koko shirt, black sarong wrapped at waist, black peci",
+    aksi: "standing in contemplation, hands clasped, looking slightly upward",
+    kamera: "eye level, 85mm portrait lens, f/1.8",
+    latar: "modern mosque rooftop at dawn, city view below",
+    lighting: "soft butterfly lighting, deep shadow on one side, warm rim light from behind",
+    grading: "deep desaturated cool with warm gold highlights, cinematic vignette",
+    negatif: "overly bright, cheerful commercial look, cartoon, bad anatomy, watermark, busy background"
+  },
+  actionfigure: {
+    name: "Action Figure Diri Sendiri",
+    jenis: "Action figure mainan 3D dalam kotak",
+    platform: "vertical 9:16 format",
+    gaya: "3D cinematic Pixar-style render",
+    mood: "playful fun candid natural",
+    ekspresi: "gentle warm smile, calm and confident",
+    outfit: "signature outfit matching the subject's personal style",
+    aksi: "standing in classic action figure pose, arms slightly out",
+    kamera: "eye level, 50mm lens, f/2.8",
+    latar: "clean white infinite studio background, soft drop shadow",
+    lighting: "clean product photography lighting, even fill, subtle shadows",
+    grading: "bright clean commercial grade, vivid saturated colors, crisp whites",
+    negatif: "realistic skin, photo-real, blurry, messy background, missing packaging, broken box"
+  },
+  podcast: {
+    name: "Cover Podcast",
+    jenis: "Portrait personal brand",
+    platform: "vertical 9:16 format",
+    gaya: "commercial advertising photography",
+    mood: "calm confident professional",
+    ekspresi: "gentle warm smile, calm and confident",
+    outfit: "smart casual — dark fitted shirt, minimal accessories",
+    aksi: "slightly leaning forward, hands loosely on table, direct eye contact with camera",
+    kamera: "eye level, 85mm portrait lens, f/1.8",
+    latar: "elegant modern art gallery, white walls, track lighting",
+    lighting: "Rembrandt lighting, soft key light from upper-left, subtle fill, clean catch-light in eyes",
+    grading: "clean neutral grade, slightly warm tones, soft contrast, professional look",
+    negatif: "busy background, messy desk, harsh shadows, unflattering angle, open mouth, distorted face"
+  },
+  film: {
+    name: "Foto ala Film Analog",
+    jenis: "Portrait personal brand",
+    platform: "vertical 9:16 format",
+    gaya: "vintage analog film photography",
+    mood: "melancholic reflective poetic",
+    ekspresi: "contemplative melancholic, distant gaze",
+    outfit: "casual — oversized linen shirt, simple trousers, worn shoes",
+    aksi: "walking slowly, looking sideways, candid unstaged moment",
+    kamera: "eye level, 50mm lens, f/2.8",
+    latar: "Indonesian residential neighborhood, quiet afternoon",
+    lighting: "soft golden afternoon side light, long shadow, natural ambient fill",
+    grading: "faded film emulsion, warm highlights, lifted shadows, slight color shift, heavy grain",
+    negatif: "digital clean look, bright colors, modern aesthetic, heavy post-processing, watermark"
+  },
+  thumbnail: {
+    name: "Thumbnail Drama",
+    jenis: "Portrait personal brand",
+    platform: "vertical 9:16 format",
+    gaya: "hyper-realistic cinematic",
+    mood: "dark mysterious brooding",
+    ekspresi: "fierce battle-ready, intense gaze",
+    outfit: "strong contrasting outfit — dark jacket, statement piece",
+    aksi: "head slightly tilted, jaw tense, eyes locked directly into camera",
+    kamera: "eye level, 85mm portrait lens, f/1.8",
+    latar: "dark dramatic studio, deep black background",
+    lighting: "split lighting, hard dramatic side light, strong shadow across half face",
+    grading: "high contrast desaturated, crushed blacks, cyan shadows, warm midtones",
+    negatif: "soft lighting, happy expression, cluttered background, low contrast, blurry, watermark"
+  },
+  oldmoney: {
+    name: "Portrait Old Money",
+    jenis: "Portrait personal brand",
+    platform: "vertical 9:16 format",
+    gaya: "editorial fashion photography",
+    mood: "calm confident professional",
+    ekspresi: "calm and unbothered, relaxed neutral",
+    outfit: "cream linen blazer, white dress shirt open collar, tailored trousers, leather loafers",
+    aksi: "leaning casually against wall or pillar, one hand in pocket, understated elegance",
+    kamera: "eye level, 85mm portrait lens, f/1.8",
+    latar: "elegant modern art gallery, white walls, track lighting",
+    lighting: "soft window light, large diffused key, feathered fill, barely-there shadow",
+    grading: "muted warm tones, slightly desaturated, milky highlights, editorial neutral",
+    negatif: "flashy jewelry, bright colors, heavy makeup, HDR, over-sharpened, busy background"
+  },
+  hariraya: {
+    name: "Konten Hari Raya",
+    jenis: "Konten Hari Raya festive",
+    platform: "vertical 9:16 format",
+    gaya: "commercial advertising photography",
+    mood: "festive joyful celebratory warm",
+    ekspresi: "gentle warm smile, calm and confident",
+    outfit: "premium baju koko putih dengan detail bordir emas, sarung songket, peci beludru",
+    aksi: "standing tall with dignified posture, both hands in front, slight bow of greeting",
+    kamera: "low angle shot, 35mm lens",
+    latar: "modern mosque rooftop at dawn, city view below",
+    lighting: "warm golden hour key light, soft fill, bokeh string lights in background",
+    grading: "warm golden grade, rich amber highlights, deep green shadows, festive glow",
+    negatif: "casual clothes, dark mood, harsh lighting, cold colors, modern streetwear"
+  },
+  branding: {
+    name: "Personal Branding",
+    jenis: "Portrait personal brand",
+    platform: "vertical 9:16 format",
+    gaya: "commercial advertising photography",
+    mood: "calm confident professional",
+    ekspresi: "gentle warm smile, calm and confident",
+    outfit: "well-fitted blazer, clean shirt, minimal watch — polished but approachable",
+    aksi: "standing naturally, slight three-quarter turn to camera, open relaxed posture",
+    kamera: "eye level, 85mm portrait lens, f/1.8",
+    latar: "clean white infinite studio background, soft drop shadow",
+    lighting: "butterfly lighting, large softbox key, catchlight visible in both eyes, soft gradient background",
+    grading: "clean bright grade, neutral to warm, airy feel, professional commercial look",
+    negatif: "arms crossed, bad posture, harsh shadows, messy background, busy pattern clothing, blurry"
+  }
+};
+
+function loadPreset(key) {
+  const p = PRESETS[key];
+  if (!p) return;
+
+  // Silently activate builder tab (no scroll jump)
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const builderSec = document.getElementById('sec-mesin');
+  if (builderSec) builderSec.classList.add('active');
+  const builderNavBtn = document.querySelector(".nav-btn[onclick*='mesin']");
+  if (builderNavBtn) builderNavBtn.classList.add('active');
+
+  // Fill all fields with a small delay to let tab render
+  setTimeout(() => {
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = val;
+      el.dispatchEvent(new Event('change'));
+    };
+
+    setVal('f-jenis', p.jenis);
+    setVal('f-platform', p.platform);
+    setVal('f-gaya', p.gaya);
+    setVal('f-mood', p.mood);
+    setVal('f-ekspresi', p.ekspresi);
+    setVal('f-outfit', p.outfit);
+    setVal('f-aksi', p.aksi);
+    setVal('f-kamera', p.kamera);
+    setVal('f-latar', p.latar);
+
+    // Fill lighting/grading/negatif if those fields exist
+    const lightEl = document.getElementById('f-lighting');
+    if (lightEl) lightEl.value = p.lighting;
+
+    const gradingEl = document.getElementById('f-grading');
+    if (gradingEl) gradingEl.value = p.grading;
+
+    const negEl = document.getElementById('f-negatif');
+    if (negEl) negEl.value = p.negatif;
+
+    // Show feedback
+    const fb = document.getElementById('qs-feedback');
+    const nm = document.getElementById('qs-preset-name');
+    if (fb && nm) {
+      nm.textContent = p.name;
+      fb.classList.add('show');
+    }
+
+    // Scroll to builder content — below nav
+    setTimeout(() => {
+      const navWrap = document.querySelector('.nav-wrap');
+      const navH = navWrap ? navWrap.offsetHeight : 56;
+      const navTop = navWrap ? navWrap.getBoundingClientRect().top + window.scrollY : 0;
+      // Scroll so that nav is at top of viewport, content just below it
+      window.scrollTo({ top: navTop - 4, behavior: 'smooth' });
+    }, 120);
+  }, 80);
+}
+
+
+</script>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand"><em>Pabrik Prompt</em></div>
+  <div class="footer-tagline">Prompt Mastery System · Wewith</div>
+  <div class="footer-links">
+    <a id="contactLink" href="#">Contact</a>
+    <span class="footer-dot">·</span>
+    <span>© 2026 Wewith</span>
+  </div>
+</footer>
+
+<script>
+  const contactLink = document.getElementById("contactLink");
+  const ua = navigator.userAgent.toLowerCase();
+  if (/mobile|android|iphone|ipad/.test(ua)) {
+    contactLink.href = "mailto:hiimwewith@gmail.com";
+  } else {
+    contactLink.href = "https://mail.google.com/mail/?view=cm&fs=1&to=hiimwewith@gmail.com";
+    contactLink.target = "_blank";
+  }
+</script>
+
+</body>
+</html>
